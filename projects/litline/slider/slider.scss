@@ -1,6 +1,7 @@
 @use '../styles/mixins' as ll;
 
-$thumb: 13px;
+// Even, so that its center falls on the line and not half a pixel below.
+$thumb: 14px;
 
 @mixin _thumb {
   box-sizing: border-box;

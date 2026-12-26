@@ -1,9 +1,10 @@
 @use '../styles/mixins' as ll;
 
 $width: 38px;
-$knob: 13px;
-// The diamond is wider than its side.
-$tip: 3px;
+// Even, so that its center falls on the line and not half a pixel below.
+$knob: 14px;
+// The diamond is wider than its side: with this its tips cover both ends of the line.
+$inset: 1px;
 
 .ll-slide-toggle {
   display: inline-flex;
@@ -52,7 +53,7 @@ $tip: 3px;
   position: absolute;
   z-index: 1;
   top: calc(50% - #{$knob * 0.5});
-  inset-inline-start: $tip;
+  inset-inline-start: $inset;
   @include ll.spark($knob);
   border: 1.5px solid var(--ll-ink-soft);
   background: var(--ll-body);
@@ -67,10 +68,10 @@ $tip: 3px;
   .ll-slide-toggle--checked & {
     background: var(--ll-c-line);
     border-color: var(--ll-ink);
-    translate: $width - $knob - 2 * $tip;
+    translate: $width - $knob - 2 * $inset;
 
     [dir='rtl'] & {
-      translate: -($width - $knob - 2 * $tip);
+      translate: -($width - $knob - 2 * $inset);
     }
   }
   @media (prefers-reduced-motion: reduce) {
