@@ -1,0 +1,131 @@
+@use '../styles/mixins' as ll;
+
+.ll-datepicker__panel {
+  @include ll.float;
+  outline: none;
+  animation: ll-appear var(--ll-motion-fast) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.ll-calendar {
+  display: block;
+  width: 308px;
+  box-sizing: border-box;
+  padding: 12px var(--ll-space-md) var(--ll-space-md);
+  color: var(--ll-ink);
+}
+.ll-calendar__header {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: var(--ll-space-sm);
+}
+.ll-calendar__spacer {
+  flex: 1;
+}
+.ll-calendar__period,
+.ll-calendar__nav {
+  @include ll.button-reset;
+  @include ll.focus-ring(1px);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+
+  &:hover:not(:disabled) {
+    background: var(--ll-hover);
+  }
+  &:disabled {
+    @include ll.disabled;
+  }
+}
+.ll-calendar__period {
+  // The text lines up with the first column.
+  margin-inline-start: -2px;
+  padding: 0 8px;
+  @include ll.type(title-md);
+  @include ll.tabular;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+.ll-calendar__nav {
+  justify-content: center;
+  width: 32px;
+}
+.ll-calendar__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ll-calendar__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+  table-layout: fixed;
+
+  th {
+    padding: 0 0 var(--ll-space-xs);
+    @include ll.caption;
+    text-align: center;
+  }
+  td {
+    padding: 0;
+  }
+}
+.ll-calendar__cell {
+  @include ll.button-reset;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  @include ll.type(body-md);
+  @include ll.tabular;
+  outline: none;
+  overflow: hidden;
+  transition: background-color var(--ll-motion-fast);
+
+  .ll-calendar--month & {
+    height: 36px;
+  }
+  &::after {
+    @include ll.line(var(--ll-app));
+  }
+  &:hover:not([aria-disabled]) {
+    background: var(--ll-hover);
+  }
+  // Today has a short line, and the chosen day is ink with the whole one.
+  &--today {
+    --ll-line: 0.3;
+
+    &::after {
+      transform-origin: center;
+    }
+  }
+  &--selected,
+  &--selected:hover:not([aria-disabled]) {
+    --ll-line: 1;
+    background: var(--ll-ink);
+    color: var(--ll-on-ink);
+
+    &::after {
+      background: var(--ll-app-on-ink);
+    }
+  }
+  &:focus-visible {
+    @include ll.focused(1px);
+  }
+  &[aria-disabled] {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}

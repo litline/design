@@ -1,0 +1,90 @@
+@use '../styles/mixins' as ll;
+
+$width: 38px;
+$knob: 13px;
+// The diamond is wider than its side.
+$tip: 3px;
+
+.ll-slide-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ll-ink);
+  vertical-align: middle;
+
+  &--before {
+    flex-direction: row-reverse;
+  }
+  &--disabled {
+    @include ll.disabled;
+  }
+}
+
+// A line that lights up as the spark goes along it.
+.ll-slide-toggle__switch {
+  @include ll.button-reset;
+  @include ll.focus-ring;
+  position: relative;
+  flex: none;
+  width: $width;
+  height: 26px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 12px;
+    height: 2px;
+    background: var(--ll-rule);
+  }
+  &::after {
+    @include ll.line;
+    bottom: 12px;
+  }
+  .ll-slide-toggle--checked & {
+    --ll-line: 1;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+.ll-slide-toggle__knob {
+  position: absolute;
+  z-index: 1;
+  top: calc(50% - #{$knob * 0.5});
+  inset-inline-start: $tip;
+  @include ll.spark($knob);
+  border: 1.5px solid var(--ll-ink-soft);
+  background: var(--ll-body);
+  transition:
+    translate var(--ll-motion-line),
+    background-color var(--ll-motion-line),
+    border-color var(--ll-motion-line);
+
+  .ll-slide-toggle__switch:hover:not(:disabled) & {
+    border-color: var(--ll-ink);
+  }
+  .ll-slide-toggle--checked & {
+    background: var(--ll-c-line);
+    border-color: var(--ll-ink);
+    translate: $width - $knob - 2 * $tip;
+
+    [dir='rtl'] & {
+      translate: -($width - $knob - 2 * $tip);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+.ll-slide-toggle__label {
+  @include ll.type(body-md);
+  cursor: pointer;
+
+  .ll-slide-toggle--disabled & {
+    cursor: not-allowed;
+  }
+  &:empty {
+    display: none;
+  }
+}

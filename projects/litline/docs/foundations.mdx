@@ -1,0 +1,54 @@
+import { Meta, Typeset } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Rules" />
+
+# Rules
+
+Four things draw every component. Each one means something, so a new piece only has to choose.
+
+| Element | What it says | Where |
+| --- | --- | --- |
+| **Line** | This is active, or it is moving | Button, tab, field, progress, step |
+| **Spark** | The state of something small | Badge, radio, switch, slider, notice |
+| **Ink** | This is chosen, or it is the main action | Main button, checked box, chosen day |
+| **Glass** | Live data | Viewer, folder, notice |
+
+## Line
+
+A lit line extends, it never gets thicker. It is 2px. The ones that only draw are 1px: `--ll-rule`
+can stand on its own, and `--ll-seam` only separates.
+
+## Color
+
+- The case has no color.
+- An app uses one color, its own. All six together are only for Litline.
+- Red, yellow, green and blue also mean error, warning, success and information.
+- People choose the colors of their tags, and those mean nothing to the interface.
+- Color never goes alone: there is always a name, a symbol or a position.
+
+| Token | Use |
+| --- | --- |
+| `--ll-blue` | Symbols and lines |
+| `--ll-blue-text` | Text |
+| `--ll-blue-on-ink` | Lines on a fill of ink |
+| `--ll-blue-lit` | Always the bright one, for the glass |
+
+The same with `green`, `orange`, `pink`, `yellow` and `red`, and with `app`, except `-lit`.
+
+## Glass
+
+Dark by day and by night, with a corner cut off. It sets `color-scheme: dark`, so any component
+inside takes the colors of the night by itself.
+
+## Type
+
+Saira for everything, light at large sizes, and JetBrains Mono inside the glass and for codes.
+
+<Typeset fontFamily="var(--ll-font-sans)" fontWeight={300} fontSizes={[48, 32, 24]} sampleText="Everything you kept, in one place" />
+<Typeset fontFamily="var(--ll-font-sans)" fontSizes={[18, 15, 13.5]} sampleText="Drop your files here, or choose a whole folder." />
+<Typeset fontFamily="var(--ll-font-code)" fontWeight={300} fontSizes={[22, 13]} sampleText="482 917, DSC_0481.arw" />
+
+## Shape and motion
+
+Corners are 2px and nothing has a shadow: a line sets apart what floats. Controls are 38px high. Hovers
+take 140 ms and lines 320 ms. With `prefers-reduced-motion`, lines appear at once.

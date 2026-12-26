@@ -1,0 +1,42 @@
+.ll-logo {
+  display: inline-block;
+  flex: none;
+  width: var(--ll-logo-size);
+  height: var(--ll-logo-size);
+  vertical-align: middle;
+  color: var(--ll-ink);
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    // The line leaves the box on its way to the next logo.
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.ll-logo__ink {
+  stroke: currentColor;
+}
+
+.ll-logo__core {
+  stroke: var(--ll-logo-core);
+
+  &.ll-logo--filled {
+    fill: var(--ll-logo-core);
+  }
+}
+
+.ll-logo--mono {
+  --ll-logo-core: currentColor !important;
+
+  .ll-logo__light {
+    fill: currentColor;
+  }
+}

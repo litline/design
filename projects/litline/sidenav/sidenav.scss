@@ -1,0 +1,90 @@
+@use '../styles/mixins' as ll;
+
+.ll-sidenav-container {
+  --ll-sidenav-width: 264px;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+.ll-sidenav {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 3;
+  width: var(--ll-sidenav-width);
+  max-width: calc(100% - 56px);
+  box-sizing: border-box;
+  border-inline-end: 1px solid var(--ll-seam);
+  background: var(--ll-body);
+  color: var(--ll-ink);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition:
+    transform var(--ll-motion-line),
+    visibility 0s 320ms;
+  outline: none;
+
+  &--end {
+    inset-inline: auto 0;
+    border-inline: 1px solid var(--ll-seam) 0;
+    transform: translateX(100%);
+  }
+  // Over the content it floats, so its line is stronger.
+  &--over {
+    z-index: 4;
+    background: var(--ll-raised);
+    border-color: var(--ll-rule);
+  }
+  &--opened {
+    transform: none;
+    visibility: visible;
+    transition: transform var(--ll-motion-line);
+  }
+}
+[dir='rtl'] .ll-sidenav:not(.ll-sidenav--opened) {
+  transform: translateX(100%);
+
+  &.ll-sidenav--end {
+    transform: translateX(-100%);
+  }
+}
+.ll-sidenav__inner {
+  height: 100%;
+  overflow: auto;
+}
+.ll-sidenav-content {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 100%;
+  overflow: auto;
+  margin-inline-start: var(--ll-sidenav-push-start, 0);
+  margin-inline-end: var(--ll-sidenav-push-end, 0);
+  transition: margin var(--ll-motion-line);
+}
+.ll-sidenav-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--ll-scrim);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--ll-motion-line),
+    visibility 0s 320ms;
+
+  &--visible {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--ll-motion-line);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ll-sidenav,
+  .ll-sidenav-content,
+  .ll-sidenav-scrim {
+    transition: none;
+  }
+}

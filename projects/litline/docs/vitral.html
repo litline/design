@@ -1,0 +1,140 @@
+<div class="vitral ll-app-vitral" llDropTarget (filesDropped)="count.set(count() + $event.length)">
+  <ll-toolbar class="vitral__bar">
+    <span llToolbarBrand><ll-logo app="vitral" size="30" aria-label="" /> Vitral</span>
+    <ll-form-field class="vitral__search">
+      <ll-icon llPrefix>search</ll-icon>
+      <input llInput aria-label="Search" placeholder="Search by name, tag or camera" />
+    </ll-form-field>
+    <span llToolbarSpacer></span>
+    <button ll-button><ll-icon>create_new_folder</ll-icon> New folder</button>
+    <button ll-button="filled"><ll-icon>upload</ll-icon> Upload</button>
+    <button ll-icon-button="text" aria-label="Account" [llMenuTriggerFor]="account">
+      <ll-icon>account_circle</ll-icon>
+    </button>
+    <ng-template #account>
+      <ll-menu>
+        <button ll-menu-item><ll-icon>tune</ll-icon> Preferences</button>
+        <button ll-menu-item><ll-icon>delete</ll-icon> Trash <span llMenuItemMeta>12</span></button>
+        <ll-divider />
+        <button ll-menu-item><ll-icon>logout</ll-icon> Sign out</button>
+      </ll-menu>
+    </ng-template>
+  </ll-toolbar>
+
+  <main class="vitral__main">
+    <section class="vitral__files">
+      <h1 class="ll-display-lg">Root</h1>
+      <p class="ll-body-md vitral__muted">6 folders and {{ count() }} unclassified files</p>
+
+      <ll-tag-set class="vitral__tags" role="group" aria-label="Filter by tag">
+        @for (tag of tags; track tag.name) {
+          <button
+            ll-tag
+            [hue]="tag.hue"
+            [selected]="picked().has(tag.name)"
+            (click)="pick(tag.name)"
+          >
+            {{ tag.name }}
+          </button>
+        }
+      </ll-tag-set>
+
+      <div class="vitral__folders">
+        @for (folder of folders; track folder.name) {
+          <a
+            ll-folder
+            href="#"
+            [name]="folder.name"
+            [count]="folder.count"
+            [description]="folder.rule"
+            [all]="folder.all"
+            [none]="folder.none"
+            (click)="$event.preventDefault()"
+          ></a>
+        }
+      </div>
+
+      <h2 class="ll-headline-md">Unclassified</h2>
+      <div class="ll-table-container">
+        <table ll-table [dataSource]="files" interactive>
+          <ng-container llColumnDef="name">
+            <th ll-header-cell *llHeaderCellDef>Name</th>
+            <td ll-cell *llCellDef="let file">
+              <span class="vitral__name"
+                ><ll-icon>{{ file.icon }}</ll-icon> {{ file.name }}</span
+              >
+            </td>
+          </ng-container>
+          <ng-container llColumnDef="tags">
+            <th ll-header-cell *llHeaderCellDef>Tags</th>
+            <td ll-cell *llCellDef="let file" class="ll-cell--muted">
+              <ll-tag-set>
+                @for (tag of file.tags; track tag.name) {
+                  <ll-tag size="sm" [hue]="tag.hue">{{ tag.name }}</ll-tag>
+                } @empty {
+                  No tags
+                }
+              </ll-tag-set>
+            </td>
+          </ng-container>
+          <ng-container llColumnDef="size">
+            <th ll-header-cell *llHeaderCellDef class="ll-cell--end">Size</th>
+            <td ll-cell *llCellDef="let file" class="ll-cell--muted ll-cell--end">
+              {{ file.size }}
+            </td>
+          </ng-container>
+          <tr ll-header-row *llHeaderRowDef="columns"></tr>
+          <tr
+            ll-row
+            *llRowDef="let row; columns: columns"
+            [class.ll-row--selected]="row === files[0]"
+          ></tr>
+        </table>
+      </div>
+    </section>
+
+    <aside class="vitral__aside">
+      <ll-viewer>
+        <ll-viewer-row label="Marta and Leo, final cut.mov" color="app">66 %</ll-viewer-row>
+        <ll-parts
+          [total]="320"
+          [done]="done"
+          [active]="active"
+          aria-label="Marta and Leo, final cut.mov"
+        />
+        <ll-viewer-row label="3.3 of 5.0 GB">50 Mb/s</ll-viewer-row>
+      </ll-viewer>
+
+      <ll-card>
+        <ll-card-content>
+          <h3 class="ll-title-md">Prepare file</h3>
+          <ll-form-field>
+            <ll-label>Name</ll-label>
+            <input llInput value="Sunset in Naoshima" />
+          </ll-form-field>
+          <div>
+            <p class="ll-caption vitral__label">Tags</p>
+            <ll-tag-set>
+              @for (tag of tags.slice(0, 4); track tag.name) {
+                <ll-tag size="sm" removable [hue]="tag.hue">{{ tag.name }}</ll-tag>
+              }
+            </ll-tag-set>
+          </div>
+          <p class="ll-body-sm vitral__muted">
+            It will show up in <b>Travel</b> and <b>Japan 2026</b>
+          </p>
+          <ll-checkbox [checked]="true">Remove the location of the photo</ll-checkbox>
+          <ll-slide-toggle [checked]="true">Tell me when it is done</ll-slide-toggle>
+        </ll-card-content>
+        <ll-card-actions>
+          <button ll-button>Later</button>
+          <button ll-button="filled">Save</button>
+        </ll-card-actions>
+      </ll-card>
+
+      <ll-alert color="warning" icon="info"
+        >There is no room for two copies. It will be saved straight to disk.</ll-alert
+      >
+    </aside>
+  </main>
+</div>

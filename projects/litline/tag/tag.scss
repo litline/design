@@ -1,0 +1,112 @@
+@use '../styles/mixins' as ll;
+
+.ll-tag-set {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+
+  &:has(> button, > a) {
+    gap: 6px;
+  }
+}
+
+// A tag is its name with its line in front.
+.ll-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: var(--ll-ink);
+  text-decoration: none;
+  vertical-align: middle;
+  --ll-icon-size: 15px;
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 14px;
+    height: 2px;
+    background: var(--ll-h);
+  }
+
+  &--md {
+    min-height: 26px;
+    @include ll.type(body-md);
+  }
+  &--sm {
+    min-height: 20px;
+    gap: 6px;
+    @include ll.type(body-sm);
+
+    &::before {
+      width: 10px;
+    }
+  }
+
+  // To filter, its line goes below: short, and whole when it is chosen.
+  &:is(button, a) {
+    @include ll.button-reset;
+    @include ll.focus-ring;
+    position: relative;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--ll-seam);
+    transition: border-color var(--ll-motion-fast);
+
+    &.ll-tag--md {
+      @include ll.type(body-md);
+    }
+    &.ll-tag--sm {
+      min-height: 26px;
+      padding: 0 9px;
+      @include ll.type(body-sm);
+    }
+    &::before {
+      @include ll.line(var(--ll-h), 0.24);
+      inset-inline: -1px;
+      bottom: -1px;
+      width: auto;
+    }
+    &:hover:not(:disabled) {
+      border-color: var(--ll-rule);
+    }
+    &:disabled {
+      @include ll.disabled;
+    }
+  }
+  &--selected {
+    --ll-line: 1;
+
+    &:is(button, a),
+    &:is(button, a):hover:not(:disabled) {
+      border-color: var(--ll-ink);
+    }
+  }
+}
+.ll-tag__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ll-tag__remove {
+  @include ll.button-reset;
+  @include ll.focus-ring(0);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-inline-start: -4px;
+  color: var(--ll-ink-soft);
+
+  .ll-tag--sm & {
+    width: 18px;
+    height: 18px;
+  }
+  &:hover {
+    color: var(--ll-ink);
+    background: var(--ll-hover);
+  }
+}

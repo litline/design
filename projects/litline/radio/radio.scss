@@ -1,0 +1,70 @@
+@use '../styles/mixins' as ll;
+
+.ll-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &--horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+}
+.ll-radio {
+  display: inline-flex;
+  color: var(--ll-ink);
+}
+.ll-radio__container {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  @include ll.type(body-md);
+
+  .ll-radio--disabled & {
+    @include ll.disabled;
+  }
+}
+.ll-radio__ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  @include ll.check-box;
+  border-radius: 50%;
+
+  .ll-radio__container:hover &,
+  .ll-radio--checked & {
+    border-color: var(--ll-ink);
+  }
+  &:has(.ll-radio__input:focus-visible) {
+    @include ll.focused;
+  }
+}
+.ll-radio__input {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.ll-radio__spark {
+  @include ll.spark(8px);
+  background: var(--ll-c);
+  scale: 0;
+  transition: scale var(--ll-motion-line);
+  pointer-events: none;
+
+  .ll-radio--checked & {
+    scale: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+.ll-radio__label:empty {
+  display: none;
+}

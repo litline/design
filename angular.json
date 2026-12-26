@@ -1,0 +1,80 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": false
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "litline": {
+      "projectType": "library",
+      "root": "projects/litline",
+      "sourceRoot": "projects/litline",
+      "prefix": "ll",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/litline/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/litline/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/litline/tsconfig.spec.json",
+            "setupFiles": [
+              "projects/litline/testing/test-setup.ts"
+            ]
+          }
+        },
+        "storybook": {
+          "builder": "@storybook/angular-vite:start-storybook",
+          "options": {
+            "configDir": "projects/litline/.storybook",
+            "browserTarget": "litline:build",
+            "tsConfig": "projects/litline/.storybook/tsconfig.json",
+            "styles": [
+              "projects/litline/styles/theme.scss",
+              "projects/litline/fonts/fonts.css",
+              "projects/litline/.storybook/storybook.scss"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "node_modules"
+              ]
+            },
+            "zoneless": true,
+            "port": 6006
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular-vite:build-storybook",
+          "options": {
+            "configDir": "projects/litline/.storybook",
+            "browserTarget": "litline:build",
+            "tsConfig": "projects/litline/.storybook/tsconfig.json",
+            "styles": [
+              "projects/litline/styles/theme.scss",
+              "projects/litline/fonts/fonts.css",
+              "projects/litline/.storybook/storybook.scss"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "node_modules"
+              ]
+            },
+            "zoneless": true,
+            "outputDir": "storybook-static"
+          }
+        }
+      }
+    }
+  }
+}

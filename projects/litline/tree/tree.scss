@@ -1,0 +1,63 @@
+@use '../styles/mixins' as ll;
+
+.ll-tree {
+  display: block;
+  color: var(--ll-ink);
+  @include ll.type(body-md);
+}
+.ll-tree-node {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding-inline-end: 12px;
+  outline: none;
+  --ll-icon-size: 19px;
+
+  &:hover:not(.ll-nested-tree-node, .ll-tree-node--disabled) {
+    background: var(--ll-hover);
+  }
+  &:focus-visible {
+    @include ll.focused(-1.5px);
+  }
+  &--disabled {
+    @include ll.disabled;
+  }
+  // Leaf nodes line up with the text of expandable ones (toggle button width).
+  &:not([aria-expanded]) {
+    padding-inline-start: 36px;
+  }
+}
+.ll-nested-tree-node {
+  display: block;
+  min-height: 0;
+  padding: 0;
+
+  > .ll-tree-node__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+  }
+  // A line joins the children to their parent.
+  [llTreeNodeOutlet],
+  .ll-tree-node__group {
+    margin-inline-start: 14px;
+    padding-inline-start: 11px;
+    border-inline-start: 1px solid var(--ll-seam);
+  }
+}
+.ll-tree-chevron {
+  transition: transform var(--ll-motion-line);
+
+  [aria-expanded='true'] > .ll-tree-node-toggle > &,
+  [aria-expanded='true'] > .ll-tree-node__row > .ll-tree-node-toggle > & {
+    transform: rotate(90deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+[dir='rtl'] [aria-expanded='false'] .ll-tree-chevron {
+  transform: scaleX(-1);
+}

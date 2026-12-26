@@ -1,0 +1,174 @@
+// Building blocks of the Litline look. Shared by every component and available to consumers
+// through `@use '@litline/design' as ll;`.
+@use 'sass:map';
+@use 'tokens';
+
+/// Applies a step of the type scale: display-lg, headline-md, body-md, label-md, code-sm…
+@mixin type($name) {
+  @if not map.has-key(tokens.type-scale(), $name) {
+    @error 'Unknown Litline type style "#{$name}". Use one of: #{tokens.$type-names}';
+  }
+  font: var(--ll-type-#{$name});
+  // After `font`, which resets it.
+  font-stretch: var(--ll-type-#{$name}-width);
+  letter-spacing: var(--ll-type-#{$name}-tracking);
+}
+
+/// Quiet text that names or explains something else: field labels, group headings, column names.
+@mixin caption {
+  @include type(body-sm);
+  color: var(--ll-ink-soft);
+}
+
+/// Numbers that keep their width while they change.
+@mixin tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/// Keyboard focus: a fine line that leaves some air.
+@mixin focus-ring($offset: 3px) {
+  &:focus-visible {
+    @include focused($offset);
+  }
+}
+
+/// The ring itself, for when the focus is on another element.
+@mixin focused($offset: 3px) {
+  outline: 1.5px solid var(--ll-focus);
+  outline-offset: $offset;
+}
+
+/// The lit line, for a pseudo-element at the bottom edge of a positioned box. `--ll-line` says how
+/// much of it is lit, from 0 to 1. It extends, it never gets thicker.
+@mixin line($color: var(--ll-c-line), $length: 0) {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: $color;
+  transform: scaleX(var(--ll-line, #{$length}));
+  transform-origin: left;
+  transition: transform var(--ll-motion-line);
+  pointer-events: none;
+
+  [dir='rtl'] & {
+    transform-origin: right;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/// The spark of the logo: a small diamond of light.
+@mixin spark($size: 7px) {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: $size;
+  height: $size;
+  border-radius: $size * 0.2;
+  rotate: 45deg;
+}
+
+/// Something that rests on the case.
+@mixin sheet {
+  background: var(--ll-raised);
+  border-radius: var(--ll-radius);
+  color: var(--ll-ink);
+}
+
+/// Something that floats: menus, dialogs, the calendar. A line sets it apart, not a shadow.
+@mixin float {
+  @include sheet;
+  border: 1px solid var(--ll-rule);
+}
+
+/// The viewer: dark glass by day and by night, with a corner cut off. What is inside uses the
+/// colors of the night.
+@mixin glass($cut: var(--ll-cut)) {
+  color-scheme: dark;
+  background: var(--ll-glass);
+  color: var(--ll-glass-ink);
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - #{$cut}) 0, 100% #{$cut}, 100% 100%, 0 100%);
+}
+
+/// Reset of native button chrome.
+@mixin button-reset {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ll-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/// Box of a check control. Pair it with `check-on` for its selected state.
+@mixin check-box($size: 18px) {
+  flex: none;
+  width: $size;
+  height: $size;
+  box-sizing: border-box;
+  border: 1px solid var(--ll-rule);
+  border-radius: var(--ll-radius);
+  transition:
+    background-color var(--ll-motion-fast),
+    border-color var(--ll-motion-fast);
+}
+
+@mixin check-on {
+  background: var(--ll-ink);
+  border-color: var(--ll-ink);
+}
+
+/// Check mark drawn with borders, for boxes without an svg.
+@mixin check-mark($color: var(--ll-app-on-ink)) {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  width: 26%;
+  height: 54%;
+  border: solid $color;
+  border-width: 0 1.75px 1.75px 0;
+  transform: translate(-50%, -50%) rotate(43deg);
+}
+
+/// Floating list panel (menus, select, autocomplete).
+@mixin panel {
+  @include float;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 4px;
+  animation: ll-appear var(--ll-motion-fast) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/// Row inside a floating panel.
+@mixin row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 6px 12px;
+  color: var(--ll-ink);
+  @include type(body-md);
+  outline: none;
+}
+
+/// Disabled look shared by controls.
+@mixin disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}

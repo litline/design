@@ -1,0 +1,127 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Litline
+
+Angular components for the Litline apps: Bia, Vitral, Block IO and the ones to come. Fine lines on a
+case with no color, light by day and black by night. Color is a signal, so a lit line always says
+something.
+
+Behaviour comes from `@angular/cdk` and the API follows Angular Material: `mat-select` becomes
+`ll-select`, `MatDialog` becomes `LlDialog`, and so on.
+
+See every component in the <a href="./?path=/story/gallery--components" target="_top">gallery</a>, or whole
+screens under <a href="./?path=/story/pages-vitral--home" target="_top">Pages</a>.
+
+## Install
+
+```bash
+npm install @litline/design @angular/cdk
+```
+
+Add the theme and the fonts (Saira, JetBrains Mono and Material Symbols) to `angular.json`:
+
+```json
+"styles": [
+  "node_modules/@litline/design/theme.css",
+  "node_modules/@litline/design/fonts/fonts.css",
+  "src/styles.scss"
+]
+```
+
+Using Sass? Include the theme yourself and reuse the mixins:
+
+```scss
+@use '@litline/design' as ll;
+
+@include ll.theme();
+
+.my-reading {
+  @include ll.glass;
+}
+```
+
+## Say which app it is
+
+Each app has one color. Its lines, sparks and selections use it:
+
+```ts
+import { provideLlTheme } from '@litline/design/core';
+
+bootstrapApplication(App, { providers: [provideLlTheme({ app: 'vitral' })] });
+```
+
+A class does the same for a part of the page: `class="ll-app-bia"`. A new app can set `--ll-app`,
+`--ll-app-text` and `--ll-app-on-ink` by hand.
+
+## Use a component
+
+Every component has its own entry point:
+
+```ts
+import { LlButton } from '@litline/design/button';
+import { LL_FORM_FIELD_DIRECTIVES } from '@litline/design/form-field';
+import { LlInput } from '@litline/design/input';
+
+@Component({
+  imports: [LlButton, LlInput, ...LL_FORM_FIELD_DIRECTIVES],
+  template: `
+    <ll-form-field>
+      <ll-label>Email</ll-label>
+      <input llInput type="email" [formControl]="email" />
+    </ll-form-field>
+    <button ll-button="filled" [loading]="busy()">Sign in</button>
+  `,
+})
+export class SignIn {}
+```
+
+## Light and dark
+
+The theme follows the operating system. To let people choose:
+
+```ts
+inject(LlTheme).setMode('dark'); // 'light' | 'dark' | 'system', remembered in localStorage
+```
+
+`class="ll-dark"` or `class="ll-light"` on any element forces that part.
+
+Colors use `light-dark()`, in every browser since 2024. The Angular CLI leaves it as it is. If you build
+with Vite, set `build.cssTarget` to `'esnext'`: it would replace it, and dark areas inside a light page
+would lose their colors.
+
+## Translate the texts
+
+```ts
+import { provideLlIntl } from '@litline/design/core';
+
+providers: [provideLlIntl({ close: 'Cerrar', itemsPerPage: 'Elementos por página' })];
+```
+
+## Come from shell-84 or lucernario
+
+Selectors, inputs and entry points keep their names, with the `ll` prefix. This is what changes:
+
+| Before | Now |
+| --- | --- |
+| `color="primary"` | `color="app"`, the color of the app |
+| `color="secondary"`, `"tertiary"` | `color="info"`, `"warning"` |
+| `ll-button="keycap"`, `"soft"` | `outlined`, the default |
+| `s84-led`, `lc-dot` | `ll-spark` |
+| `lc-sheets` | `ll-rule` |
+| Card `well`, `inset` and meter `inset` | `glass` |
+| `mono` in buttons and toggles | Not needed: labels are never written in code type |
+| Hues `sky`, `honey`, `coral`… | `blue`, `yellow`, `red`, `green`, `orange`, `pink`, `gray` |
+
+## Entry points
+
+| Group | Entry points |
+| --- | --- |
+| Brand | `logo` |
+| Foundations | `core` (theme, intl, option, date adapter), `icon`, `divider` |
+| Actions | `button`, `clipboard`, `badge` |
+| Forms | `form-field`, `input`, `select`, `autocomplete`, `chips`, `checkbox`, `radio`, `slide-toggle`, `button-toggle`, `slider`, `datepicker`, `otp-input` |
+| Layout and navigation | `card`, `toolbar`, `tabs`, `menu`, `sidenav`, `stepper`, `paginator`, `list`, `expansion`, `tree` |
+| Files and data | `viewer`, `tag`, `folder`, `parts`, `dropzone`, `table`, `sort` |
+| Feedback and overlays | `alert`, `progress-bar`, `progress-spinner`, `meter`, `dialog`, `bottom-sheet`, `snackbar`, `tooltip` |

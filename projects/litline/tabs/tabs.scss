@@ -1,0 +1,79 @@
+@use '../styles/mixins' as ll;
+
+.ll-tab-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ll-tab-group__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ll-space-md);
+  border-bottom: 1px solid var(--ll-seam);
+
+  > [llTabGroupAside] {
+    @include ll.caption;
+    @include ll.tabular;
+  }
+}
+.ll-tab-group__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 22px;
+  min-width: 0;
+  // The lit line covers the one of the bar.
+  margin-bottom: -1px;
+
+  .ll-tab-group--stretch & {
+    flex: 1;
+    flex-wrap: nowrap;
+    gap: 0;
+
+    .ll-tab-group__tab {
+      flex: 1;
+    }
+  }
+}
+.ll-tab-group__tab {
+  @include ll.button-reset;
+  @include ll.focus-ring;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  box-sizing: border-box;
+  color: var(--ll-ink-soft);
+  @include ll.type(label-md);
+  white-space: nowrap;
+  --ll-icon-size: 18px;
+  transition: color var(--ll-motion-fast);
+
+  &::after {
+    @include ll.line(var(--ll-app));
+  }
+  &:hover:not([aria-disabled='true']) {
+    color: var(--ll-ink);
+  }
+  &--active {
+    --ll-line: 1;
+    color: var(--ll-ink);
+  }
+  &[aria-disabled='true'] {
+    @include ll.disabled;
+  }
+}
+.ll-tab-group__panel {
+  outline: none;
+  animation: ll-appear var(--ll-motion-line);
+
+  &:focus-visible {
+    @include ll.focused(6px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

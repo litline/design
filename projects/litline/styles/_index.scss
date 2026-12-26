@@ -1,0 +1,65 @@
+// Public Sass API of Litline.
+//
+//   @use '@litline/design' as ll;
+//   @include ll.theme();            // tokens + base styles (same as theme.css)
+//   .my-thing { @include ll.type(body-md); }
+@use '@angular/cdk';
+@use 'tokens';
+@forward 'mixins';
+@forward 'tokens' show tokens, $type-names, $colors, $apps, $roles, $hues;
+@use 'mixins';
+
+/// Everything an app needs: CDK structural styles, tokens, typography helpers and base styles.
+@mixin theme($base: true) {
+  @include cdk.overlay();
+  @include cdk.a11y-visually-hidden();
+  @include cdk.text-field-autosize();
+  @include tokens.tokens();
+
+  // Typography helpers: <h1 class="ll-headline-lg">.
+  @each $name in tokens.$type-names {
+    .ll-#{$name} {
+      @include mixins.type($name);
+    }
+  }
+
+  .ll-caption {
+    @include mixins.caption;
+  }
+  .ll-tabular {
+    @include mixins.tabular;
+  }
+
+  // A short line that goes back and forth: something is working.
+  @keyframes ll-line-run {
+    from {
+      left: 0;
+    }
+    to {
+      left: 70%;
+    }
+  }
+  @keyframes ll-appear {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+
+  // Behind dialogs and drawers.
+  .ll-overlay-scrim {
+    background: var(--ll-scrim);
+  }
+
+  @if $base {
+    :where(body) {
+      margin: 0;
+      background: var(--ll-body);
+      color: var(--ll-ink);
+      @include mixins.type(body-md);
+    }
+    :where(code, kbd, samp, pre) {
+      font-family: var(--ll-font-code);
+    }
+  }
+}

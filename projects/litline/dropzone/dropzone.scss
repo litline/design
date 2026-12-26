@@ -1,0 +1,68 @@
+@use '../styles/mixins' as ll;
+
+.ll-drop-target--over:not(.ll-dropzone) {
+  outline: 1.5px solid var(--ll-app);
+  outline-offset: -8px;
+}
+
+.ll-dropzone {
+  display: block;
+}
+.ll-dropzone__area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 164px;
+  box-sizing: border-box;
+  padding: var(--ll-space-lg);
+  border: 1px dashed var(--ll-rule);
+  border-radius: var(--ll-radius);
+  color: var(--ll-ink-soft);
+  @include ll.type(body-sm);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--ll-motion-fast),
+    background-color var(--ll-motion-fast);
+  --ll-icon-size: 26px;
+
+  // It lights up from the center when files come near.
+  &::after {
+    @include ll.line(var(--ll-app));
+    inset-inline: -1px;
+    bottom: -1px;
+    transform-origin: center;
+  }
+
+  > strong {
+    margin-top: 4px;
+    @include ll.type(title-md);
+    color: var(--ll-ink);
+  }
+  &:hover {
+    border-color: var(--ll-ink);
+  }
+  &:has(.ll-dropzone__input:focus-visible) {
+    @include ll.focused;
+  }
+  .ll-drop-target--over > & {
+    --ll-line: 1;
+    border-style: solid;
+    border-color: var(--ll-ink);
+    background: var(--ll-hover);
+  }
+  .ll-dropzone--disabled & {
+    @include ll.disabled;
+  }
+}
+.ll-dropzone__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: inherit;
+}

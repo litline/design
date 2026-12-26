@@ -1,0 +1,88 @@
+@use '../styles/mixins' as ll;
+
+.ll-spark {
+  @include ll.spark(8px);
+  background: var(--ll-c-line);
+}
+.ll-spark--off {
+  background: none;
+  border: 1px solid var(--ll-rule);
+}
+
+// A state is written, with its spark in front. It has no box, so it can sit in any row.
+.ll-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-inline-start: 1px;
+  color: var(--ll-c);
+  @include ll.type(label-sm);
+  @include ll.tabular;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.ll-badge__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ll-badge-host {
+  position: relative;
+}
+.ll-badge-indicator {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  box-sizing: border-box;
+  padding: 0 4px;
+  border-radius: var(--ll-radius);
+  background: var(--ll-c);
+  color: light-dark(#fff, #161717);
+  font: 500 11px/1 var(--ll-font-sans);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  pointer-events: none;
+
+  &--above {
+    top: -5px;
+  }
+  &--below {
+    bottom: -5px;
+  }
+  &--after {
+    inset-inline-end: -5px;
+  }
+  &--before {
+    inset-inline-start: -5px;
+  }
+  &--hidden {
+    display: none;
+  }
+
+  // Without a number it is a spark.
+  &--dot {
+    @include ll.spark(8px);
+    min-width: 0;
+    padding: 0;
+    background: var(--ll-c-line);
+
+    &.ll-badge-indicator--above {
+      top: 1px;
+    }
+    &.ll-badge-indicator--below {
+      bottom: 1px;
+    }
+    &.ll-badge-indicator--after {
+      inset-inline-end: 1px;
+    }
+    &.ll-badge-indicator--before {
+      inset-inline-start: 1px;
+    }
+  }
+}

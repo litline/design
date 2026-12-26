@@ -1,0 +1,40 @@
+@use '../styles/mixins' as ll;
+
+.ll-viewer {
+  @include ll.glass;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 18px 20px;
+  @include ll.type(code-sm);
+
+  > p {
+    margin: 0;
+  }
+}
+.ll-viewer-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+
+  // Rows that follow each other are one block.
+  & + & {
+    margin-top: -10px;
+  }
+}
+.ll-viewer-row__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ll-glass-soft);
+}
+.ll-viewer-row__value {
+  flex: none;
+  color: var(--ll-c, var(--ll-glass-ink));
+}
+.ll-viewer-note {
+  color: var(--ll-glass-soft);
+}

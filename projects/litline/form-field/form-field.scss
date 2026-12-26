@@ -1,0 +1,228 @@
+@use '../styles/mixins' as ll;
+
+// A field is a line to write on. The box is what draws it.
+@mixin _field {
+  position: relative;
+  border-bottom: 1px solid var(--ll-rule);
+  transition: border-color var(--ll-motion-fast);
+
+  &::after {
+    @include ll.line(var(--ll-app));
+    bottom: -1px;
+  }
+}
+
+.ll-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  text-align: start;
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+.ll-form-field__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ll-space-sm);
+  min-height: 20px;
+}
+.ll-form-field__label {
+  @include ll.caption;
+  cursor: default;
+
+  .ll-form-field--invalid & {
+    color: var(--ll-error);
+  }
+  .ll-form-field--disabled & {
+    opacity: 0.6;
+  }
+}
+.ll-form-field__required {
+  margin-inline-start: 2px;
+  color: var(--ll-error);
+}
+[llLabelAside] {
+  @include ll.type(body-sm);
+  color: var(--ll-ink);
+  text-decoration: none;
+
+  &:is(a, button) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--ll-rule);
+    text-underline-offset: 4px;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+.ll-form-field__row {
+  display: flex;
+  align-items: stretch;
+}
+
+.ll-form-field__box {
+  @include _field;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: var(--ll-control-height);
+  box-sizing: border-box;
+  color: var(--ll-ink);
+  cursor: text;
+
+  &:hover {
+    border-color: var(--ll-ink);
+  }
+  .ll-form-field--focused & {
+    --ll-line: 1;
+  }
+  .ll-form-field--invalid & {
+    --ll-line: 1;
+
+    &::after {
+      background: var(--ll-red);
+    }
+  }
+  .ll-form-field--disabled & {
+    @include ll.disabled;
+    border-bottom-style: dashed;
+  }
+  // The control already draws its own lines.
+  .ll-form-field--bare & {
+    min-height: 0;
+    border: 0;
+    cursor: default;
+
+    &::after {
+      content: none;
+    }
+  }
+
+  // Prefix / suffix glyphs and text.
+  > [llPrefix],
+  > [llSuffix] {
+    flex: none;
+    color: var(--ll-ink-soft);
+    --ll-icon-size: 19px;
+  }
+  > .ll-button--icon[llSuffix],
+  > .ll-button--icon[llPrefix],
+  > [llSuffix] > .ll-button--icon,
+  > [llPrefix] > .ll-button--icon {
+    width: 30px;
+    height: 30px;
+  }
+}
+.ll-form-field__infix {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  min-height: inherit;
+}
+.ll-form-field--bare .ll-form-field__infix {
+  display: block;
+}
+
+// The line of the field goes on under the button next to it.
+[llFieldAction].ll-button--icon,
+[llFieldAction] > .ll-button--icon {
+  height: auto;
+  border: 0;
+  border-bottom: 1px solid var(--ll-rule);
+  border-radius: 0;
+
+  .ll-form-field--bare & {
+    border: 0;
+  }
+}
+
+.ll-form-field__subscript {
+  @include ll.type(body-sm);
+}
+.ll-hint {
+  display: block;
+  color: var(--ll-ink-soft);
+
+  &--end {
+    text-align: end;
+  }
+}
+.ll-form-field__hints {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ll-space-sm);
+
+  .ll-hint--end {
+    margin-inline-start: auto;
+  }
+}
+.ll-error {
+  display: block;
+  color: var(--ll-error);
+}
+
+// Native controls inside the field.
+.ll-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 7px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  // Below 16px, phones zoom in when the field gets the focus.
+  font: 400 16px/22px var(--ll-font-sans);
+  caret-color: var(--ll-app-text);
+
+  &::placeholder {
+    color: var(--ll-ink-soft);
+    opacity: 1;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+  &:-webkit-autofill {
+    -webkit-text-fill-color: var(--ll-ink);
+    transition: background-color 9999s;
+  }
+  &--mono {
+    font: 300 15px/22px var(--ll-font-code);
+  }
+}
+textarea.ll-input {
+  resize: vertical;
+  min-height: 84px;
+}
+
+// Inputs used outside of a form field keep the same line. An input has no pseudo-elements, so its
+// line is a background.
+.ll-input--standalone {
+  min-height: var(--ll-control-height);
+  border-bottom: 1px solid var(--ll-rule);
+  background: linear-gradient(var(--ll-app), var(--ll-app)) no-repeat left bottom / 0 2px;
+  transition: background-size var(--ll-motion-line);
+
+  &:hover {
+    border-color: var(--ll-ink);
+  }
+  &:focus {
+    background-size: 100% 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

@@ -1,0 +1,359 @@
+<main class="gallery">
+  <header class="gallery__header">
+    <h1 class="ll-display-lg">Components</h1>
+    <p class="ll-body-md">Every piece, live. Open one for its examples and API.</p>
+  </header>
+
+  <section>
+    <h2 class="ll-headline-md">Brand</h2>
+    <div class="gallery__grid">
+      <gallery-item
+        name="Logo"
+        path="docs/brand-logo--docs"
+        text="Litline and its apps. One turns into another."
+      >
+        <div class="ll-story-row">
+          <ll-logo size="52" /><ll-logo size="52" app="bia" /><ll-logo
+            size="52"
+            app="vitral"
+          /><ll-logo size="52" app="block-io" />
+        </div>
+      </gallery-item>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="ll-headline-md">Files</h2>
+    <div class="gallery__grid">
+      <gallery-item
+        name="Folder"
+        page="folder"
+        text="A folder drawn with its rule, one line per condition."
+      >
+        <ll-rule class="gallery__fill" [all]="[['blue'], ['red'], ['yellow']]" [none]="['gray']" />
+      </gallery-item>
+      <gallery-item name="Tag" page="tag" text="Seven colors for what people classify.">
+        <ll-tag-set>
+          <button ll-tag hue="blue" [selected]="true">photo</button>
+          <button ll-tag hue="blue">travel</button>
+          <button ll-tag hue="red">japan</button>
+          <button ll-tag hue="yellow">2026</button>
+          <button ll-tag hue="pink">music</button>
+        </ll-tag-set>
+      </gallery-item>
+      <gallery-item name="Parts" page="parts" text="A transfer in parts, arriving in any order.">
+        <ll-parts
+          class="gallery__fill"
+          aria-label="Upload"
+          [total]="96"
+          [done]="done"
+          [active]="active"
+        />
+      </gallery-item>
+      <gallery-item name="Viewer" page="viewer" text="Dark glass for data that is alive.">
+        <ll-viewer class="gallery__fill">
+          <ll-viewer-row label="Identity" color="success">Verified</ll-viewer-row>
+          <ll-viewer-row label="Last access">12 min ago</ll-viewer-row>
+          <ll-viewer-row label="Recovery codes" color="warning">2 left</ll-viewer-row>
+        </ll-viewer>
+      </gallery-item>
+      <gallery-item
+        name="Dropzone"
+        page="dropzone"
+        text="Files and whole folders, dropped or chosen."
+      >
+        <ll-dropzone class="gallery__fill"
+          ><ll-icon>upload</ll-icon><strong>Drop your files here</strong></ll-dropzone
+        >
+      </gallery-item>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="ll-headline-md">Actions</h2>
+    <div class="gallery__grid">
+      <gallery-item name="Button" page="button" text="Four appearances, with icon buttons.">
+        <div class="ll-story-row">
+          <button ll-button="filled">Upload</button>
+          <button ll-button>New folder</button>
+          <button ll-icon-button="tonal" color="error" aria-label="Delete">
+            <ll-icon>delete</ll-icon>
+          </button>
+        </div>
+      </gallery-item>
+      <gallery-item name="Badge & spark" page="badge-spark" text="States, sparks and counters.">
+        <div class="ll-story-row">
+          <ll-badge color="success">Synced</ll-badge>
+          <ll-badge color="warning">Expires soon</ll-badge>
+          <button ll-icon-button aria-label="3 alerts" llBadge="3">
+            <ll-icon>notifications</ll-icon>
+          </button>
+        </div>
+      </gallery-item>
+      <gallery-item
+        name="Icon & divider"
+        page="icon-divider"
+        text="Material Symbols, bundled, and fine lines."
+      >
+        <div class="ll-story-row">
+          <ll-icon [size]="28">passkey</ll-icon><ll-icon [size]="28">shield</ll-icon>
+          <ll-divider vertical style="height: 32px" />
+          <ll-icon fill [size]="28">key</ll-icon><ll-icon fill [size]="28">devices</ll-icon>
+        </div>
+      </gallery-item>
+      <gallery-item name="Menu" page="menu" text="Menus, submenus and context menus.">
+        <ll-menu>
+          <button ll-menu-item><ll-icon>edit</ll-icon> Rename</button>
+          <button ll-menu-item><ll-icon>tune</ll-icon> Preferences</button>
+          <button ll-menu-item color="error"><ll-icon>delete</ll-icon> Delete</button>
+        </ll-menu>
+      </gallery-item>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="ll-headline-md">Forms</h2>
+    <div class="gallery__grid">
+      <gallery-item
+        name="Form field & input"
+        page="form-field"
+        text="Labels, hints, errors, prefixes and copy keys."
+      >
+        <ll-form-field>
+          <ll-label>Password</ll-label>
+          <input llInput mono type="password" value="one-lit-line" #pass />
+          <button llPasswordToggle llFieldAction [for]="pass"></button>
+          <button llFieldAction [llCopyButton]="pass.value"></button>
+        </ll-form-field>
+      </gallery-item>
+      <gallery-item
+        name="Select"
+        page="select"
+        text="Single or multiple, with groups and typeahead."
+      >
+        <ll-form-field>
+          <ll-label>Region</ll-label>
+          <ll-select value="tyo">
+            <ll-option value="tyo">Tokyo</ll-option>
+          </ll-select>
+        </ll-form-field>
+      </gallery-item>
+      <gallery-item name="Autocomplete" page="autocomplete" text="Suggestions for a text input.">
+        <ll-form-field>
+          <ll-label>City</ll-label>
+          <ll-icon llPrefix>search</ll-icon>
+          <input llInput placeholder="Type a city" />
+        </ll-form-field>
+      </gallery-item>
+      <gallery-item
+        name="Checkbox"
+        path="story/components-selection-controls--checkboxes"
+        text="Checked, unchecked and indeterminate."
+      >
+        <div class="gallery__stack">
+          <ll-checkbox [checked]="true">Remove the location</ll-checkbox>
+          <ll-checkbox [indeterminate]="true" color="info">Some files selected</ll-checkbox>
+        </div>
+      </gallery-item>
+      <gallery-item
+        name="Radio"
+        path="story/components-selection-controls--radios"
+        text="One choice out of a few."
+      >
+        <ll-radio-group aria-label="Second factor" value="totp">
+          <ll-radio-button value="totp">Authenticator app</ll-radio-button>
+          <ll-radio-button value="passkey">Passkey</ll-radio-button>
+        </ll-radio-group>
+      </gallery-item>
+      <gallery-item
+        name="Slide toggle"
+        path="story/components-selection-controls--slide-toggles"
+        text="On and off, for settings that apply right away."
+      >
+        <div class="gallery__stack">
+          <ll-slide-toggle [checked]="true">Tell me when done</ll-slide-toggle>
+          <ll-slide-toggle>Only on Wi-Fi</ll-slide-toggle>
+        </div>
+      </gallery-item>
+      <gallery-item
+        name="Button toggle"
+        path="story/components-selection-controls--button-toggles"
+        text="Segmented, single or multiple."
+      >
+        <ll-button-toggle-group aria-label="Scheme" value="light">
+          <ll-button-toggle value="light">Light</ll-button-toggle>
+          <ll-button-toggle value="dark">Dark</ll-button-toggle>
+          <ll-button-toggle value="system">System</ll-button-toggle>
+        </ll-button-toggle-group>
+      </gallery-item>
+      <gallery-item name="Slider" page="slider" text="Built on a native range input.">
+        <ll-slider aria-label="Volume" [value]="64" showValue class="gallery__fill" />
+      </gallery-item>
+      <gallery-item name="Chips" page="chips" text="Filters, and a grid to type values in.">
+        <ll-chip-set aria-label="Factors">
+          <ll-chip color="info">Passkey</ll-chip>
+          <ll-chip color="app">TOTP</ll-chip>
+          <ll-chip color="warning">Expiring</ll-chip>
+        </ll-chip-set>
+      </gallery-item>
+      <gallery-item name="Datepicker" page="datepicker" text="Calendar popup, or inline.">
+        <div class="gallery__calendar"><ll-calendar [selected]="date" [startAt]="date" /></div>
+      </gallery-item>
+      <gallery-item name="OTP input" page="otp-input" text="One-time codes, typed or pasted.">
+        <ll-otp-input [formControl]="code" [length]="4" [groupSize]="2" aria-label="Code" />
+      </gallery-item>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="ll-headline-md">Layout and navigation</h2>
+    <div class="gallery__grid">
+      <gallery-item name="Card" page="card" text="A sheet with header and actions, or the glass.">
+        <ll-card class="gallery__fill">
+          <ll-card-header><ll-spark color="app" /> Devices</ll-card-header>
+          <ll-card-content><h4 llCardTitle>Pixel 9</h4></ll-card-content>
+        </ll-card>
+      </gallery-item>
+      <gallery-item name="Toolbar" page="toolbar" text="Header and footer of a page.">
+        <ll-toolbar class="gallery__fill">
+          <span llToolbarBrand><ll-logo app="vitral" size="28" aria-label="" /> Vitral</span
+          ><span llToolbarSpacer></span>
+          <button ll-icon-button="text" aria-label="Sign out"><ll-icon>logout</ll-icon></button>
+        </ll-toolbar>
+      </gallery-item>
+      <gallery-item name="Tabs" page="tabs" text="In-page panels, or a nav bar for routes.">
+        <ll-tab-group stretch class="gallery__fill">
+          <ll-tab label="Files" /><ll-tab label="History" />
+        </ll-tab-group>
+      </gallery-item>
+      <gallery-item
+        name="Sidenav"
+        page="sidenav"
+        text="A drawer beside, pushing or over the content."
+      >
+        <ll-sidenav-container class="gallery__sidenav">
+          <ll-sidenav [opened]="true" mode="side" aria-label="Sections">
+            <ll-nav-list>
+              <a ll-list-item activated><span llListItemTitle>Security</span></a>
+              <a ll-list-item><span llListItemTitle>Profile</span></a>
+            </ll-nav-list>
+          </ll-sidenav>
+          <ll-sidenav-content />
+        </ll-sidenav-container>
+      </gallery-item>
+      <gallery-item name="Stepper" page="stepper" text="A wizard with one line per step.">
+        <ll-stepper label="New account" class="gallery__fill" [selectedIndex]="1">
+          <ll-step label="Account" [completed]="true" /><ll-step label="Email" /><ll-step
+            label="Passkey"
+          />
+        </ll-stepper>
+      </gallery-item>
+      <gallery-item
+        name="Expansion panel"
+        page="expansion-panel"
+        text="Collapsible panels, alone or as an accordion."
+      >
+        <ll-accordion class="gallery__fill">
+          @for (title of ['Recovery codes', 'Authenticator app']; track title) {
+            <ll-expansion-panel>
+              <ll-expansion-panel-header
+                ><ll-panel-title>{{ title }}</ll-panel-title></ll-expansion-panel-header
+              >
+            </ll-expansion-panel>
+          }
+        </ll-accordion>
+      </gallery-item>
+      <gallery-item name="List" page="list" text="Rows, links and selectable options.">
+        <ll-list class="gallery__fill">
+          <ll-list-item
+            ><ll-icon llListItemIcon>key</ll-icon
+            ><span llListItemTitle>YubiKey 5C</span></ll-list-item
+          >
+          <ll-list-item
+            ><ll-icon llListItemIcon>fingerprint</ll-icon
+            ><span llListItemTitle>Touch ID</span></ll-list-item
+          >
+        </ll-list>
+      </gallery-item>
+      <gallery-item name="Tree" page="tree" text="Hierarchies with keyboard navigation.">
+        <ll-tree [dataSource]="tree" [levelAccessor]="level" class="gallery__fill">
+          <ll-tree-node *llTreeNodeDef="let node" llTreeNodePadding
+            ><ll-icon>{{ node.icon }}</ll-icon> {{ node.name }}</ll-tree-node
+          >
+        </ll-tree>
+      </gallery-item>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="ll-headline-md">Data and feedback</h2>
+    <div class="gallery__grid">
+      <gallery-item name="Table" page="table" text="Sort, filter and page on a native table.">
+        <table ll-table [dataSource]="rows" class="gallery__fill">
+          <ng-container llColumnDef="id">
+            <th ll-header-cell *llHeaderCellDef>Session</th>
+            <td ll-cell *llCellDef="let row" class="ll-cell--mono">{{ row.id }}</td>
+          </ng-container>
+          <ng-container llColumnDef="device">
+            <th ll-header-cell *llHeaderCellDef>Device</th>
+            <td ll-cell *llCellDef="let row">{{ row.device }}</td>
+          </ng-container>
+          <tr ll-header-row *llHeaderRowDef="['id', 'device']"></tr>
+          <tr ll-row *llRowDef="let row; columns: ['id', 'device']"></tr>
+        </table>
+      </gallery-item>
+      <gallery-item name="Paginator" page="paginator" text="Page through a table or a list.">
+        <ll-paginator [length]="137" [pageSize]="25" hidePageSize />
+      </gallery-item>
+      <gallery-item name="Alert" page="alert" text="Inline banners that say what to do next.">
+        <ll-alert color="warning" heading="Almost full">2 GB left of 50.</ll-alert>
+      </gallery-item>
+      <gallery-item
+        name="Progress & meter"
+        page="progress-meter"
+        text="Bars, spinner and segmented meter."
+      >
+        <div class="gallery__stack gallery__fill">
+          <ll-progress-bar aria-label="Upload" [value]="62" />
+          <ll-meter label="Used" valueText="66%" [segments]="12" [value]="8" color="info" />
+        </div>
+        <ll-progress-spinner
+          aria-label="Checking"
+          mode="determinate"
+          [value]="72"
+          color="warning"
+          [diameter]="48"
+        />
+      </gallery-item>
+      <gallery-item
+        name="Dialog & bottom sheet"
+        page="dialog"
+        text="Modals, drawers, sheets and confirmations."
+      >
+        <ll-card class="gallery__fill">
+          <ll-card-header color="error">Delete folder</ll-card-header>
+          <ll-card-actions>
+            <button ll-button size="sm">Cancel</button>
+            <button ll-button="filled" size="sm" color="error">Delete</button>
+          </ll-card-actions>
+        </ll-card>
+      </gallery-item>
+      <gallery-item
+        name="Snack bar"
+        page="snack-bar"
+        text="Short messages with an optional action."
+      >
+        <div class="ll-simple-snack-bar gallery__snack">
+          <ll-spark color="success" /> <span>Link copied</span>
+          <button ll-button="text" size="sm" color="info">Undo</button>
+        </div>
+      </gallery-item>
+      <gallery-item name="Tooltip" page="tooltip" text="Labels on hover and keyboard focus.">
+        <div class="gallery__tooltip">
+          <gallery-tooltip />
+          <button ll-icon-button aria-label="Copy"><ll-icon>content_copy</ll-icon></button>
+        </div>
+      </gallery-item>
+    </div>
+  </section>
+</main>

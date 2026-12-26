@@ -1,0 +1,71 @@
+@use '../styles/mixins' as ll;
+
+.ll-chip-set {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ll-chip-grid {
+  flex: 1;
+  min-width: 0;
+  padding-block: 6px;
+
+  .ll-chip-input {
+    flex: 1 0 120px;
+    width: auto;
+    padding-block: 1px;
+  }
+}
+
+.ll-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 26px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid var(--ll-rule);
+  border-radius: var(--ll-radius);
+  color: var(--ll-ink);
+  @include ll.type(body-sm);
+  vertical-align: middle;
+  outline: none;
+  --ll-icon-size: 16px;
+
+  &--colored::after {
+    @include ll.line(var(--ll-c-line), 1);
+    inset-inline: -1px;
+    bottom: -1px;
+  }
+  &:focus-visible {
+    @include ll.focused(1px);
+  }
+  &--disabled {
+    @include ll.disabled;
+  }
+  &:has(.ll-chip__remove) {
+    padding-inline-end: 2px;
+  }
+}
+.ll-chip__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ll-chip__remove {
+  @include ll.button-reset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--ll-ink-soft);
+
+  &:hover:not(:disabled) {
+    color: var(--ll-ink);
+    background: var(--ll-hover);
+  }
+}

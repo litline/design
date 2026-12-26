@@ -1,0 +1,44 @@
+@use '../styles/mixins' as ll;
+
+.ll-snack-bar {
+  max-width: min(560px, calc(100vw - 32px));
+  animation: ll-snack-in var(--ll-motion-line) both;
+}
+
+// The app speaks through the viewer.
+.ll-simple-snack-bar,
+.ll-snack-bar > * {
+  @include ll.glass(10px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 6px 14px 6px 18px;
+}
+.ll-snack-bar__spark {
+  @include ll.spark(8px);
+  background: var(--ll-c-line);
+}
+.ll-snack-bar__icon {
+  flex: none;
+  color: var(--ll-c);
+}
+.ll-snack-bar__message {
+  flex: 1;
+  padding-block: 5px;
+  padding-inline-end: 10px;
+  @include ll.type(body-md);
+}
+
+@keyframes ll-snack-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ll-snack-bar {
+    animation: none;
+  }
+}

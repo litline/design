@@ -1,0 +1,56 @@
+@use '../../styles/mixins' as ll;
+
+// Floating list panel shared by select and autocomplete.
+.ll-option-panel {
+  @include ll.panel;
+  max-height: 304px;
+  min-width: 100%;
+  outline: none;
+}
+
+.ll-option {
+  @include ll.row;
+  cursor: pointer;
+  user-select: none;
+
+  &--active {
+    background: var(--ll-hover);
+  }
+  &--selected:not(.ll-option--multiple) {
+    font-weight: 500;
+  }
+  &--disabled {
+    @include ll.disabled;
+  }
+}
+.ll-option__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ll-option__spark {
+  @include ll.spark;
+  background: var(--ll-app);
+}
+.ll-option__check {
+  position: relative;
+  @include ll.check-box(16px);
+
+  .ll-option--selected & {
+    @include ll.check-on;
+
+    &::after {
+      @include ll.check-mark;
+    }
+  }
+}
+.ll-optgroup__label {
+  display: block;
+  padding: 10px 12px 4px;
+  @include ll.caption;
+}
+.ll-optgroup[aria-disabled='true'] .ll-optgroup__label {
+  opacity: 0.5;
+}

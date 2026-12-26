@@ -1,0 +1,48 @@
+@use '../styles/mixins' as ll;
+
+.ll-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &--glass {
+    @include ll.glass;
+    padding: 14px 18px 16px;
+  }
+}
+.ll-meter__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ll-space-sm);
+}
+.ll-meter__label,
+.ll-meter__hint {
+  @include ll.caption;
+}
+.ll-meter__value {
+  @include ll.type(label-sm);
+  @include ll.tabular;
+
+  // Leaves room for the cut corner.
+  .ll-meter--glass & {
+    padding-inline-end: 6px;
+  }
+}
+.ll-meter__track {
+  display: grid;
+  gap: 5px;
+}
+.ll-meter__segment {
+  height: 2px;
+  background: linear-gradient(var(--ll-c-line), var(--ll-c-line)) no-repeat left / 0 100%
+    var(--ll-seam);
+  transition: background-size var(--ll-motion-line);
+
+  &--lit {
+    background-size: 100% 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

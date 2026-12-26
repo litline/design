@@ -1,0 +1,101 @@
+@use '../styles/mixins' as ll;
+
+.ll-accordion {
+  display: flex;
+  flex-direction: column;
+}
+
+// Panels are rows between lines.
+.ll-expansion-panel {
+  display: block;
+  color: var(--ll-ink);
+  border-block: 1px solid var(--ll-seam);
+
+  .ll-accordion > & + & {
+    border-top: 0;
+  }
+  &--flat {
+    border: 0;
+  }
+}
+.ll-expansion-panel__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ll-space-md);
+  min-height: 54px;
+  padding: var(--ll-space-sm) 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+
+  &:focus-visible {
+    @include ll.focused(1px);
+  }
+  &[aria-disabled='true'] {
+    @include ll.disabled;
+  }
+}
+.ll-expansion-panel__header-content {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px var(--ll-space-md);
+  min-width: 0;
+}
+.ll-expansion-panel__title {
+  @include ll.type(label-md);
+  font-size: 15px;
+}
+.ll-expansion-panel__description {
+  flex: 1;
+  @include ll.caption;
+}
+.ll-expansion-panel__chevron {
+  flex: none;
+  color: var(--ll-ink-soft);
+  transition: transform var(--ll-motion-line);
+
+  .ll-expansion-panel__header:hover:not([aria-disabled='true']) & {
+    color: var(--ll-ink);
+  }
+  .ll-expansion-panel--expanded & {
+    transform: rotate(180deg);
+  }
+}
+.ll-expansion-panel__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--ll-motion-line),
+    visibility 0s 320ms;
+
+  .ll-expansion-panel--expanded > & {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows var(--ll-motion-line);
+  }
+}
+.ll-expansion-panel__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+.ll-expansion-panel__content {
+  padding: 2px 0 20px;
+}
+.ll-expansion-panel__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  // Room for the line of focus of its buttons.
+  padding: 0 4px 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ll-expansion-panel__body,
+  .ll-expansion-panel__chevron {
+    transition: none !important;
+  }
+}

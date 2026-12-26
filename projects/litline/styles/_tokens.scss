@@ -1,0 +1,195 @@
+@use 'sass:list';
+@use 'sass:map';
+
+// Design tokens of Litline, exposed as CSS custom properties.
+// The case has no color: it is light by day and black by night. Color is a signal, so a lit line
+// or dot always says something. Colors use `light-dark()`, so the `color-scheme` of the element
+// that uses the token decides the value. That is what makes `.ll-dark` work on any subtree.
+
+/// The six brand colors: (symbol on light, lit, text on light).
+$colors: (
+  'green': (
+    #12a066,
+    #3fd996,
+    #106b47,
+  ),
+  'blue': (
+    #1787c4,
+    #46bdf5,
+    #12638f,
+  ),
+  'orange': (
+    #e8641b,
+    #ff8a3d,
+    #9d4613,
+  ),
+  'pink': (
+    #d94c97,
+    #f277b6,
+    #a9246e,
+  ),
+  'yellow': (
+    #d49500,
+    #ffc533,
+    #7f5d09,
+  ),
+  'red': (
+    #e0392d,
+    #ff5a4d,
+    #b71920,
+  ),
+);
+
+/// What each color means in an interface, usable as `color="…"` in components.
+/// `app` is the color of the app and `neutral` has no color at all.
+$roles: (
+  'info': 'blue',
+  'success': 'green',
+  'warning': 'yellow',
+  'error': 'red',
+);
+
+/// Colors that people pick for their own content, such as tags. They mean nothing to the interface.
+$hues: ('green', 'blue', 'orange', 'pink', 'yellow', 'red', 'gray');
+
+/// Each app owns one color.
+$apps: (
+  'bia': 'green',
+  'vitral': 'blue',
+  'block-io': 'orange',
+);
+
+// (family, size, line, weight, width, tracking)
+// prettier-ignore
+$_type-scale: (
+  display-lg: (sans, 48px, 52px, 300, 125%, -0.02em),
+  headline-lg: (sans, 32px, 38px, 300, 118%, -0.01em),
+  headline-md: (sans, 24px, 30px, 300, 112%, normal),
+  title-md: (sans, 18px, 26px, 400, 112%, normal),
+  body-md: (sans, 15px, 23px, 400, 100%, normal),
+  body-sm: (sans, 13.5px, 20px, 400, 100%, normal),
+  label-md: (sans, 14px, 20px, 500, 100%, normal),
+  label-sm: (sans, 13px, 18px, 500, 100%, normal),
+  code-lg: (code, 22px, 30px, 300, 100%, normal),
+  code-sm: (code, 13px, 21px, 300, 100%, normal),
+);
+
+/// Names of the type scale, usable with `ll.type($name)`.
+$type-names: map.keys($_type-scale);
+
+@mixin _app($name) {
+  @each $kind in ('', '-text', '-on-ink') {
+    --ll-app#{$kind}: var(--ll-#{$name}#{$kind});
+  }
+}
+
+@mixin tokens() {
+  :root {
+    color-scheme: light dark;
+
+    // `--ll-green` draws symbols and lines, and `-text` is the one that can be read.
+    // `-lit` is always the bright one, for the glass, and `-on-ink` the one for a fill of ink.
+    @each $name, $c in $colors {
+      --ll-#{$name}: light-dark(#{list.nth($c, 1)}, #{list.nth($c, 2)});
+      --ll-#{$name}-text: light-dark(#{list.nth($c, 3)}, #{list.nth($c, 2)});
+      --ll-#{$name}-lit: #{list.nth($c, 2)};
+      --ll-#{$name}-on-ink: light-dark(#{list.nth($c, 2)}, #{list.nth($c, 1)});
+    }
+    --ll-gray: light-dark(#85847c, #8d918e);
+    @each $app, $name in $apps {
+      --ll-#{$app}: var(--ll-#{$name});
+    }
+    // The app on screen. `provideLlTheme({ app: 'bia' })` or `.ll-app-bia` change it.
+    @include _app('blue');
+
+    // The case.
+    --ll-body: light-dark(#eceae5, #161717);
+    --ll-raised: light-dark(#f6f5f1, #1d1f1f);
+    --ll-ink: light-dark(#191a19, #e8e6df);
+    --ll-ink-soft: light-dark(#5c5e58, #9c9e97);
+    --ll-on-ink: light-dark(#f4f3ee, #161717);
+    // `rule` can be seen on its own, such as the line of a field. `seam` only separates.
+    --ll-rule: light-dark(#85847c, #6a6e6c);
+    --ll-seam: light-dark(#c9c7bf, #313433);
+
+    // The viewer: dark glass by day and by night.
+    --ll-glass: #0c100f;
+    --ll-glass-ink: #dbe3de;
+    --ll-glass-soft: #87928d;
+    --ll-glass-off: #212826;
+
+    --ll-hover: light-dark(rgb(25 26 25 / 0.055), rgb(232 230 223 / 0.075));
+    --ll-scrim: light-dark(rgb(25 26 25 / 0.42), rgb(0 0 0 / 0.62));
+
+    --ll-focus: var(--ll-ink);
+
+    // Typography.
+    --ll-font-sans: 'Saira', system-ui, sans-serif;
+    --ll-font-code: 'JetBrains Mono', ui-monospace, monospace;
+    @each $name, $t in $_type-scale {
+      --ll-type-#{$name}: #{list.nth($t, 4)}
+        #{list.nth($t, 2)}/#{list.nth($t, 3)}
+        var(--ll-font-#{list.nth($t, 1)});
+      --ll-type-#{$name}-width: #{list.nth($t, 5)};
+      --ll-type-#{$name}-tracking: #{list.nth($t, 6)};
+    }
+
+    --ll-space-xs: 4px;
+    --ll-space-sm: 8px;
+    --ll-space-md: 16px;
+    --ll-space-lg: 24px;
+    --ll-space-xl: 40px;
+    --ll-space-2xl: 64px;
+
+    --ll-radius: 2px;
+    --ll-control-height: 38px;
+    // Corner cut off the glass.
+    --ll-cut: 14px;
+
+    --ll-motion-fast: 140ms ease-out;
+    --ll-motion-line: 320ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  // Scheme overrides. Put them on <html> or on any subtree.
+  .ll-light {
+    color-scheme: light;
+  }
+  .ll-dark {
+    color-scheme: dark;
+  }
+
+  @each $app, $name in $apps {
+    .ll-app-#{$app} {
+      @include _app($name);
+    }
+  }
+
+  // Colors mapped to the generic `--ll-c-*` variables that components use:
+  // text, symbols and lines, lines on ink, and a tint for backgrounds.
+  @each $role in list.join(map.keys($roles), 'app') {
+    $name: if(sass($role == 'app'): 'app'; else: map.get($roles, $role));
+    .ll-color-#{$role} {
+      --ll-c: var(--ll-#{$name}-text);
+      --ll-c-line: var(--ll-#{$name});
+      --ll-c-on-ink: var(--ll-#{$name}-on-ink);
+      --ll-c-tint: color-mix(in oklab, var(--ll-#{$name}) 10%, transparent);
+    }
+  }
+  .ll-color-neutral {
+    --ll-c: var(--ll-ink);
+    --ll-c-line: var(--ll-gray);
+    --ll-c-on-ink: var(--ll-gray);
+    --ll-c-tint: var(--ll-hover);
+  }
+
+  // Same idea for the colors of the content: `.ll-hue-blue` sets `--ll-h`.
+  @each $hue in $hues {
+    .ll-hue-#{$hue} {
+      --ll-h: var(--ll-#{$hue});
+    }
+  }
+}
+
+@function type-scale() {
+  @return $_type-scale;
+}

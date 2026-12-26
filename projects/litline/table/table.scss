@@ -1,0 +1,98 @@
+@use '../styles/mixins' as ll;
+
+.ll-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+  color: var(--ll-ink);
+  @include ll.type(body-md);
+
+  &--fixed {
+    table-layout: fixed;
+  }
+  caption {
+    padding: var(--ll-space-sm) 14px;
+    @include ll.caption;
+    text-align: start;
+    caption-side: top;
+  }
+}
+.ll-table-sticky {
+  position: sticky !important;
+  z-index: 1;
+  // Rows scroll under it, so it cannot be see-through.
+  background: var(--ll-table-surface, var(--ll-body)) !important;
+}
+.ll-card--raised {
+  --ll-table-surface: var(--ll-raised);
+}
+
+.ll-header-cell {
+  height: 38px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--ll-rule);
+  @include ll.caption;
+  font-weight: 400;
+  text-align: start;
+  white-space: nowrap;
+}
+.ll-cell,
+.ll-footer-cell {
+  padding: 12px 14px;
+  vertical-align: middle;
+  transition: background-color var(--ll-motion-fast);
+}
+.ll-cell {
+  border-bottom: 1px solid var(--ll-seam);
+}
+.ll-footer-cell {
+  color: var(--ll-ink-soft);
+}
+.ll-table--dense {
+  .ll-cell,
+  .ll-footer-cell {
+    padding-block: 7px;
+  }
+}
+
+// Monospace data such as ids and hashes.
+.ll-cell--mono {
+  @include ll.type(code-sm);
+}
+.ll-cell--muted {
+  color: var(--ll-ink-soft);
+}
+.ll-cell--end {
+  text-align: end;
+  @include ll.tabular;
+}
+
+.ll-table--interactive .ll-row:not(.ll-no-data-row) {
+  cursor: pointer;
+
+  &:hover > .ll-cell {
+    background: var(--ll-hover);
+  }
+}
+.ll-row--selected > .ll-cell {
+  background: var(--ll-hover);
+
+  &:first-child {
+    box-shadow: inset 2px 0 0 var(--ll-app);
+
+    [dir='rtl'] & {
+      box-shadow: inset -2px 0 0 var(--ll-app);
+    }
+  }
+}
+.ll-no-data-cell {
+  padding: var(--ll-space-xl) var(--ll-space-lg);
+  text-align: center;
+  color: var(--ll-ink-soft);
+}
+
+// Horizontal scroller for wide tables inside cards.
+.ll-table-container {
+  overflow-x: auto;
+}

@@ -1,0 +1,122 @@
+.vitral {
+  min-height: 100vh;
+  background: var(--ll-body);
+  color: var(--ll-ink);
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  b {
+    font-weight: 500;
+    color: var(--ll-ink);
+  }
+
+  &__bar,
+  &__main {
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  &__search {
+    flex: 0 1 460px;
+    margin-inline-start: 24px;
+  }
+
+  &__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 332px;
+    gap: 44px;
+    padding: 28px var(--ll-space-lg) 72px;
+    box-sizing: border-box;
+  }
+
+  &__muted {
+    color: var(--ll-ink-soft);
+  }
+
+  &__tags {
+    margin: 24px 0 26px;
+  }
+
+  &__folders {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 32px 24px;
+    margin-bottom: 44px;
+  }
+
+  &__files .ll-table-container {
+    margin: 6px 0 0;
+  }
+
+  &__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+  }
+
+  &__aside {
+    display: grid;
+    align-content: start;
+    gap: 24px;
+
+    .ll-card-actions > * {
+      flex: 1;
+    }
+  }
+
+  &__line {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__label {
+    margin-bottom: 6px !important;
+  }
+
+  @media (max-width: 1023px) {
+    &__main {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 699px) {
+    &__main {
+      padding-inline: 16px;
+    }
+
+    // Only the name may give way.
+    &__files .ll-cell--end {
+      white-space: nowrap;
+    }
+
+    &__name {
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+
+    &__folders {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 14px;
+    }
+
+    .ll-toolbar__inner {
+      flex-wrap: wrap;
+    }
+
+    &__search {
+      order: 1;
+      flex: 1 0 100%;
+      margin: 0;
+    }
+
+    &__bar .ll-button--outlined {
+      display: none;
+    }
+  }
+}

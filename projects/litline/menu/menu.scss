@@ -1,0 +1,87 @@
+@use '../styles/mixins' as ll;
+
+.ll-menu {
+  @include ll.panel;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  max-width: 320px;
+  max-height: calc(100vh - 48px);
+  outline: none;
+
+  .ll-divider {
+    margin: 4px 0;
+  }
+}
+.ll-menu-header {
+  padding: 8px 12px 4px;
+  @include ll.caption;
+}
+.ll-menu-group {
+  display: contents;
+}
+
+.ll-menu-item {
+  @include ll.button-reset;
+  @include ll.row;
+  flex: none;
+  width: 100%;
+  text-align: start;
+  --ll-icon-size: 19px;
+
+  > .ll-icon:first-child {
+    color: var(--ll-ink-soft);
+  }
+  &:hover:not([aria-disabled='true']),
+  &:focus-visible,
+  &[aria-expanded='true'] {
+    background: var(--ll-hover);
+  }
+  &:focus-visible {
+    @include ll.focused(-1.5px);
+  }
+  &--colored {
+    color: var(--ll-c);
+
+    > .ll-icon:first-child {
+      color: inherit;
+    }
+  }
+  &[aria-disabled='true'] {
+    @include ll.disabled;
+  }
+}
+.ll-menu-item__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[llMenuItemMeta] {
+  @include ll.caption;
+}
+.ll-menu-item__submenu {
+  margin-inline-end: -4px;
+  color: var(--ll-ink-soft);
+}
+.ll-menu-item__check {
+  position: relative;
+  @include ll.check-box(16px);
+
+  [aria-checked='true'] > & {
+    @include ll.check-on;
+
+    &::after {
+      @include ll.check-mark;
+    }
+  }
+}
+.ll-menu-item__spark {
+  @include ll.spark;
+  margin: 4px;
+
+  [aria-checked='true'] > & {
+    background: var(--ll-app);
+  }
+}

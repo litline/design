@@ -1,0 +1,57 @@
+# Tests, version and release. The version comes from the commits (release.config.mjs).
+#
+# npm knows this file by its name (trusted publisher): renaming it stops the releases.
+name: Build and Release
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to be able to publish a GitHub release
+      issues: write # to be able to comment on released issues
+      pull-requests: write # to be able to comment on released pull requests
+      id-token: write # to enable use of OIDC for npm trusted publishing and provenance
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # semantic-release reads the tags and the commits since the last one
+
+      - name: Setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26' # semantic-release 26 needs Node >= 26.13
+          cache: npm
+
+      - name: Setup
+        run: npm ci
+
+      - name: Test
+        run: npm test -- --watch=false
+
+      - name: Build
+        run: npm run build
+
+      # If there is a new version, it builds again with it (release.config.mjs)
+      - name: Release
+        if: github.event_name == 'push'
+        run: npx --yes -p semantic-release@26 -p @semantic-release/exec@8 semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Tags and GitHub releases on this repo
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }} # Only needed until trusted publishing is set up on npmjs.com
+          NPM_CONFIG_PROVENANCE: true

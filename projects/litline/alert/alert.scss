@@ -1,0 +1,60 @@
+@use '../styles/mixins' as ll;
+
+.ll-alert {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 16px 18px 15px;
+  @include ll.sheet;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    background: var(--ll-c-line);
+  }
+  &[hidden] {
+    display: none;
+  }
+}
+.ll-alert__icon {
+  margin-top: 1px;
+  color: var(--ll-c);
+}
+.ll-alert__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ll-alert__heading {
+  @include ll.type(label-md);
+}
+.ll-alert__text {
+  @include ll.type(body-sm);
+
+  .ll-alert__heading + & {
+    color: var(--ll-ink-soft);
+  }
+  p {
+    margin: 0;
+  }
+}
+.ll-alert__close {
+  @include ll.button-reset;
+  @include ll.focus-ring(1px);
+  display: inline-flex;
+  margin: -3px -6px -3px 0;
+  padding: 3px;
+  color: var(--ll-ink-soft);
+
+  &:hover {
+    color: var(--ll-ink);
+    background: var(--ll-hover);
+  }
+}

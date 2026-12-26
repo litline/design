@@ -1,0 +1,26 @@
+@use '../styles/mixins' as ll;
+
+.ll-tooltip-pane {
+  pointer-events: none;
+}
+.ll-tooltip {
+  display: block;
+  max-width: 260px;
+  padding: 5px 10px;
+  border-radius: var(--ll-radius);
+  background: var(--ll-ink);
+  color: var(--ll-on-ink);
+  @include ll.type(body-sm);
+  overflow-wrap: anywhere;
+  animation: ll-tooltip-in var(--ll-motion-fast) both;
+}
+@keyframes ll-tooltip-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ll-tooltip {
+    animation: none;
+  }
+}

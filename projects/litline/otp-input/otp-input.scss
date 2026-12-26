@@ -1,0 +1,57 @@
+@use '../styles/mixins' as ll;
+
+.ll-otp-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+
+  &--disabled {
+    @include ll.disabled;
+  }
+}
+
+// One line per digit.
+.ll-otp-input__cell {
+  width: 36px;
+  min-width: 0;
+  height: 46px;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ll-rule);
+  border-radius: 0;
+  background: linear-gradient(var(--ll-app), var(--ll-app)) no-repeat left bottom / 0 2px;
+  color: var(--ll-ink);
+  text-align: center;
+  @include ll.type(code-lg);
+  caret-color: transparent;
+  outline: none;
+  transition: background-size var(--ll-motion-line);
+
+  &:not(:placeholder-shown, :focus) {
+    border-color: var(--ll-ink);
+  }
+  &:focus {
+    background-size: 100% 2px;
+  }
+  .ll-otp-input--invalid & {
+    background-image: linear-gradient(var(--ll-red), var(--ll-red));
+    background-size: 100% 2px;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+.ll-otp-input__separator {
+  width: 10px;
+  height: 1px;
+  overflow: hidden;
+  background: var(--ll-rule);
+  color: transparent;
+}

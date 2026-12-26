@@ -1,0 +1,106 @@
+.bia-gate {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-height: 100vh;
+  background: var(--ll-body);
+  color: var(--ll-ink);
+
+  &__brand {
+    display: grid;
+    place-content: center;
+    border-inline-end: 1px solid var(--ll-seam);
+  }
+  &__main {
+    display: grid;
+    align-content: center;
+    gap: 24px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 468px;
+    padding: 48px;
+  }
+  form {
+    display: grid;
+    gap: 24px;
+  }
+  h1,
+  p {
+    margin: 0;
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+
+    &__brand {
+      place-content: start;
+      padding: 32px 24px 0;
+      border: 0;
+
+      .ll-logo {
+        --ll-logo-size: 64px !important;
+      }
+    }
+    &__main {
+      align-content: start;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+  }
+}
+.bia-soft {
+  color: var(--ll-ink-soft);
+
+  a {
+    color: var(--ll-ink);
+    text-underline-offset: 4px;
+  }
+}
+
+.bia-account {
+  min-height: 100vh;
+  background: var(--ll-body);
+  color: var(--ll-ink);
+
+  main {
+    display: grid;
+    gap: 20px;
+    max-width: 1080px;
+    margin: auto;
+    padding: 40px var(--ll-space-lg) 72px;
+  }
+  h1,
+  h2 {
+    margin: 0;
+  }
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 48px;
+    padding-top: 12px;
+  }
+  &__side {
+    display: grid;
+    align-content: start;
+    gap: 18px;
+  }
+  &__main {
+    display: grid;
+    gap: 48px;
+  }
+  section {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+
+    > :not(button) {
+      width: 100%;
+    }
+  }
+  @media (max-width: 760px) {
+    &__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+  }
+}

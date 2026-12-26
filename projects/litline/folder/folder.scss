@@ -1,0 +1,111 @@
+@use '../styles/mixins' as ll;
+
+.ll-rule {
+  @include ll.glass;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  box-sizing: border-box;
+  height: var(--ll-rule-height, 88px);
+  padding: 0 18px;
+
+  &--sm {
+    @include ll.glass(6px);
+    flex: none;
+    gap: 3px;
+    width: 32px;
+    height: 24px;
+    padding: 0 6px;
+  }
+}
+.ll-rule__line {
+  display: flex;
+  gap: 8px;
+  height: 2px;
+
+  i {
+    flex: 1;
+    transform-origin: left;
+  }
+  &--none {
+    background: repeating-linear-gradient(90deg, var(--ll-glass-soft) 0 3px, transparent 3px 8px);
+  }
+  .ll-rule--sm & {
+    gap: 3px;
+    flex: none;
+
+    &.ll-rule__line--none {
+      background-size: auto;
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--ll-glass-soft) 0 2px,
+        transparent 2px 4px
+      );
+    }
+  }
+}
+
+.ll-folder {
+  @include ll.button-reset;
+  @include ll.focus-ring(5px);
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  color: var(--ll-ink);
+  text-align: start;
+
+  // The lines are drawn again, one after another.
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover .ll-rule__line {
+      animation: ll-rule-draw 420ms cubic-bezier(0.4, 0, 0.2, 1) backwards;
+
+      @for $i from 2 through 5 {
+        &:nth-child(#{$i}) {
+          animation-delay: ($i - 1) * 55ms;
+        }
+      }
+    }
+  }
+}
+@keyframes ll-rule-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.ll-folder__caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 var(--ll-space-sm);
+  padding-top: 10px;
+}
+.ll-folder__name {
+  @include ll.type(label-md);
+  font-size: 15.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  .ll-folder:hover & {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}
+.ll-folder__count {
+  @include ll.type(code-sm);
+  color: var(--ll-ink-soft);
+}
+.ll-folder__description {
+  grid-column: 1 / -1;
+  @include ll.caption;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

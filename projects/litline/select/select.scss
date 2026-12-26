@@ -1,0 +1,62 @@
+@use '../styles/mixins' as ll;
+
+.ll-select {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--ll-space-sm);
+  min-width: 0;
+  min-height: inherit;
+  padding: 7px 0;
+  box-sizing: border-box;
+  color: var(--ll-ink);
+  font: 400 16px/22px var(--ll-font-sans);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+
+  &--disabled {
+    cursor: not-allowed;
+  }
+  &--standalone {
+    position: relative;
+    min-height: var(--ll-control-height);
+    border-bottom: 1px solid var(--ll-rule);
+
+    &::after {
+      @include ll.line(var(--ll-app));
+      bottom: -1px;
+    }
+    &:hover {
+      border-color: var(--ll-ink);
+    }
+    &:focus-visible,
+    &.ll-select--open {
+      --ll-line: 1;
+    }
+    &.ll-select--disabled {
+      @include ll.disabled;
+    }
+  }
+}
+.ll-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ll-select__placeholder {
+  color: var(--ll-ink-soft);
+}
+.ll-select__arrow {
+  color: var(--ll-ink-soft);
+  transition: transform var(--ll-motion-line);
+
+  .ll-select--open & {
+    transform: rotate(180deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

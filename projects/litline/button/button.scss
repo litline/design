@@ -1,0 +1,150 @@
+@use '../styles/mixins' as ll;
+
+.ll-button {
+  @include ll.button-reset;
+  @include ll.focus-ring;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  vertical-align: middle;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background-color var(--ll-motion-fast),
+    border-color var(--ll-motion-fast),
+    opacity var(--ll-motion-fast);
+  --ll-icon-size: 19px;
+
+  &:active:not(:disabled, [aria-disabled='true']) {
+    opacity: 0.84;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    @include ll.disabled;
+  }
+}
+
+// Sizes.
+.ll-button--sm {
+  --_height: 30px;
+  --ll-icon-size: 17px;
+}
+.ll-button--md {
+  --_height: var(--ll-control-height);
+}
+.ll-button--lg {
+  --_height: 46px;
+  --ll-icon-size: 21px;
+}
+
+.ll-button--label {
+  min-height: var(--_height);
+  padding: 0 16px;
+  @include ll.type(label-md);
+
+  &.ll-button--sm {
+    padding: 0 11px;
+    gap: 6px;
+    @include ll.type(label-sm);
+  }
+  &.ll-button--lg {
+    padding: 0 22px;
+  }
+
+  // An icon carries less weight than the text, so it can sit closer to the edge.
+  > .ll-icon:first-child {
+    margin-inline-start: -3px;
+  }
+}
+.ll-button--block {
+  display: flex;
+  width: 100%;
+}
+.ll-button--icon {
+  flex: none;
+  width: var(--_height);
+  height: var(--_height);
+}
+
+// Appearances. Colors come from `.ll-color-*` (`--ll-c-*`).
+.ll-button--outlined {
+  border-color: var(--ll-rule);
+  color: var(--ll-c);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    border-color: var(--ll-c);
+  }
+}
+
+.ll-button--filled {
+  background: var(--ll-ink);
+  color: var(--ll-on-ink);
+  overflow: hidden;
+
+  // Short at rest, whole when it is about to be used.
+  &::after {
+    @include ll.line(var(--ll-c-on-ink), 0.16);
+    inset-inline: -1px;
+    bottom: -1px;
+  }
+  &:hover:not(:disabled, [aria-disabled='true']),
+  &:focus-visible {
+    --ll-line: 1;
+  }
+}
+
+.ll-button--tonal {
+  background: var(--ll-c-tint);
+  color: var(--ll-c);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    border-color: var(--ll-c);
+  }
+}
+
+.ll-button--text {
+  color: var(--ll-c);
+
+  &.ll-button--label {
+    padding-inline: 6px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--ll-rule);
+    text-underline-offset: 5px;
+
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      text-decoration-color: currentColor;
+    }
+  }
+  &.ll-button--icon:hover:not(:disabled, [aria-disabled='true']) {
+    background: var(--ll-hover);
+  }
+}
+
+// The line goes back and forth while something is being done.
+.ll-button--loading {
+  cursor: progress;
+
+  &::after {
+    @include ll.line(var(--ll-c-line));
+    inset-inline: auto;
+    left: 0;
+    width: 30%;
+    transform: none;
+    animation: ll-line-run 1100ms cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
+  }
+  &.ll-button--filled::after {
+    background: var(--ll-c-on-ink);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ll-button--loading::after {
+    width: 100%;
+    animation: none;
+  }
+}

@@ -1,0 +1,37 @@
+@use '../styles/mixins' as ll;
+
+.ll-sort-header__button {
+  @include ll.button-reset;
+  @include ll.focus-ring;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ll-space-xs);
+  padding-block: 3px;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    color: var(--ll-ink);
+  }
+  &:disabled {
+    cursor: default;
+  }
+  .ll-sort-header--end & {
+    flex-direction: row-reverse;
+  }
+}
+.ll-sort-header__arrow {
+  opacity: 0;
+  transition: opacity var(--ll-motion-fast);
+
+  .ll-sort-header__button:hover:not(:disabled) &,
+  .ll-sort-header__button:focus-visible & {
+    opacity: 0.45;
+  }
+  .ll-sort-header--sorted & {
+    opacity: 1 !important;
+    color: var(--ll-app-text);
+  }
+}
+.ll-sort-header--sorted {
+  color: var(--ll-ink);
+}

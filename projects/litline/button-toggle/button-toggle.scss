@@ -1,0 +1,59 @@
+@use '../styles/mixins' as ll;
+
+.ll-button-toggle-group {
+  display: inline-flex;
+  box-sizing: border-box;
+  border: 1px solid var(--ll-rule);
+  border-radius: var(--ll-radius);
+  vertical-align: middle;
+
+  &--vertical {
+    flex-direction: column;
+  }
+}
+
+.ll-button-toggle {
+  display: flex;
+
+  & + & {
+    border-inline-start: 1px solid var(--ll-seam);
+  }
+  .ll-button-toggle-group--vertical > & + & {
+    border-inline-start: 0;
+    border-top: 1px solid var(--ll-seam);
+  }
+}
+
+.ll-button-toggle__button {
+  @include ll.button-reset;
+  @include ll.focus-ring(1px);
+  position: relative;
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: calc(var(--ll-control-height) - 2px);
+  padding: 0 14px;
+  color: var(--ll-ink-soft);
+  @include ll.type(label-md);
+  --ll-icon-size: 18px;
+  transition: color var(--ll-motion-fast);
+
+  &::after {
+    @include ll.line(var(--ll-app));
+  }
+  &:hover:not(:disabled) {
+    color: var(--ll-ink);
+  }
+  &:focus-visible {
+    z-index: 1;
+  }
+  .ll-button-toggle--selected & {
+    --ll-line: 1;
+    color: var(--ll-ink);
+  }
+  &:disabled {
+    @include ll.disabled;
+  }
+}

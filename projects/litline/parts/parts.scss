@@ -1,0 +1,32 @@
+// Matrix of dots, as in the viewer: each one lights up when its part arrives.
+.ll-parts {
+  --ll-part-size: 6px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--ll-part-size), 1fr));
+  gap: 4px;
+}
+.ll-part {
+  justify-self: center;
+  width: var(--ll-part-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--ll-app) var(--ll-part-light), var(--ll-seam));
+  transition: background-color var(--ll-motion-line);
+
+  // On its way.
+  &--active {
+    background: var(--ll-yellow);
+    animation: ll-part-blink 1.4s ease-in-out infinite;
+  }
+}
+@keyframes ll-part-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ll-part {
+    transition: none;
+    animation: none;
+  }
+}

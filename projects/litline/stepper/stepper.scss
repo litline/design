@@ -1,0 +1,128 @@
+@use '../styles/mixins' as ll;
+
+.ll-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ll-space-lg);
+}
+.ll-stepper__readout {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ll-space-md);
+  margin-bottom: calc(var(--ll-space-lg) * -1 + var(--ll-space-sm));
+  @include ll.caption;
+  @include ll.tabular;
+}
+.ll-stepper__track {
+  display: grid;
+  gap: 8px;
+
+  .ll-stepper--vertical & {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+.ll-step-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding-block: 6px;
+  cursor: pointer;
+  outline: none;
+
+  &:focus-visible {
+    @include ll.focused(2px);
+  }
+  &[aria-disabled='true'] {
+    cursor: default;
+  }
+  .ll-stepper--vertical & {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 14px;
+    padding-block: 0;
+  }
+}
+
+// One line per step. It fills up when the step is done, and is half way in the current one.
+.ll-step-header__segment {
+  --_done: 0;
+  height: 2px;
+  background: linear-gradient(var(--_lit, var(--ll-app)), var(--_lit, var(--ll-app))) no-repeat left
+    top / calc(var(--_done) * 100%) 100% var(--ll-seam);
+  transition: background-size var(--ll-motion-line);
+
+  .ll-step-header--selected & {
+    --_done: 0.5;
+  }
+  .ll-step-header--done &,
+  .ll-step-header--edit & {
+    --_done: 1;
+  }
+  .ll-step-header--error & {
+    --_done: 1;
+    --_lit: var(--ll-red);
+  }
+  [dir='rtl'] & {
+    background-position: right top;
+  }
+  .ll-stepper--vertical & {
+    width: 2px;
+    height: auto;
+    flex: none;
+    background-size: 100% calc(var(--_done) * 100%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.ll-step-header__text {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  @include ll.type(label-sm);
+  color: var(--ll-ink-soft);
+
+  .ll-step-header--selected &,
+  .ll-step-header:not([aria-disabled='true']):hover & {
+    color: var(--ll-ink);
+  }
+  .ll-step-header--error & {
+    color: var(--ll-error);
+  }
+  .ll-stepper--vertical & {
+    padding-block: 8px;
+  }
+}
+.ll-step-header__index {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 18px;
+  @include ll.tabular;
+}
+.ll-step-header__label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ll-step-header__optional,
+.ll-step-header__error {
+  @include ll.type(body-sm);
+  white-space: normal;
+}
+.ll-stepper__content {
+  outline: none;
+  animation: ll-appear var(--ll-motion-line);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
