@@ -1,5 +1,28 @@
 # Litline
 
+<p align="center">
+  <a href="https://litline.github.io/design/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/litline/design/main/assets/readme/hero-dark.svg">
+      <img alt="Litline: Angular components drawn with fine lines. The logo turns into Bia, Vitral and Block IO, and only the line of that app stays lit" src="https://raw.githubusercontent.com/litline/design/main/assets/readme/hero-light.svg" width="100%">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@litline/design"><img alt="npm version" src="https://img.shields.io/npm/v/@litline/design?style=flat-square&labelColor=161717&color=12a066"></a>
+  <a href="https://github.com/litline/design/actions/workflows/main.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/litline/design/main.yml?branch=main&style=flat-square&labelColor=161717"></a>
+  <img alt="Angular 22 or later" src="https://img.shields.io/badge/angular-22%2B-d94c97?style=flat-square&labelColor=161717">
+  <a href="https://github.com/litline/design/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-e8641b?style=flat-square&labelColor=161717"></a>
+</p>
+
+<p align="center">
+  <a href="https://litline.github.io/design/"><b>Showcase</b></a> ·
+  <a href="https://litline.github.io/design/?path=/story/gallery--components"><b>Components</b></a> ·
+  <a href="https://litline.github.io/design/?path=/docs/foundations-rules--docs"><b>Rules</b></a> ·
+  <a href="https://www.npmjs.com/package/@litline/design"><b>npm</b></a>
+</p>
+
 Angular components on top of `@angular/cdk` for the Litline apps: Bia, Vitral, Block IO and the ones
 to come.
 
