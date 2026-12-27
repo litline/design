@@ -17,15 +17,17 @@
 </p>
 
 <p align="center">
+  <a href="https://litline.dev/en/"><b>Website</b></a> ·
   <a href="https://litline.github.io/design/"><b>Showcase</b></a> ·
   <a href="https://litline.github.io/design/?path=/story/gallery--components"><b>Components</b></a> ·
   <a href="https://litline.github.io/design/?path=/docs/foundations-rules--docs"><b>Rules</b></a> ·
   <a href="https://www.npmjs.com/package/@litline/design"><b>npm</b></a>
 </p>
 
-**Litline** is the Angular component library of the Litline apps: Bia, Vitral, Block IO and the ones
-to come. Fine lines on a case with no color, light by day and black by night. Color is a signal, so
-a lit line always says something.
+**Litline** is the Angular component library of the [Litline](https://litline.dev/en/) apps: [Bia](https://litline.dev/en/bia/),
+[Vitral](https://litline.dev/en/vitral/), [Block IO](https://litline.dev/en/block-io/) and the ones to come.
+Fine lines on a case with no color, light by day and black by night. Color is a signal, so a lit line
+always says something.
 
 It is built on `@angular/cdk`. If you know Angular Material you already know the API: `mat-select` is
 `ll-select`, `MatDialog` is `LlDialog`.
@@ -56,7 +58,7 @@ Each one means something, so a new piece only has to choose.
 
 | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/litline-dark.svg"><img alt="Litline" src="assets/litline-light.svg" width="72" height="72"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/bia-dark.svg"><img alt="Bia" src="assets/bia-light.svg" width="72" height="72"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/vitral-dark.svg"><img alt="Vitral" src="assets/vitral-light.svg" width="72" height="72"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/block-io-dark.svg"><img alt="Block IO" src="assets/block-io-light.svg" width="72" height="72"></picture> |
 | :---: | :---: | :---: | :---: |
-| **Litline** | **Bia** | **Vitral** | **Block IO** |
+| **[Litline](https://litline.dev/en/)** | **[Bia](https://litline.dev/en/bia/)** | **[Vitral](https://litline.dev/en/vitral/)** | **[Block IO](https://litline.dev/en/block-io/)** |
 | all six | green | blue | orange |
 
 Say which app it is, and its lines, sparks and selections take its color:

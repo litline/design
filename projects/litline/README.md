@@ -17,14 +17,15 @@
 </p>
 
 <p align="center">
+  <a href="https://litline.dev/en/"><b>Website</b></a> ·
   <a href="https://litline.github.io/design/"><b>Showcase</b></a> ·
   <a href="https://litline.github.io/design/?path=/story/gallery--components"><b>Components</b></a> ·
   <a href="https://litline.github.io/design/?path=/docs/foundations-rules--docs"><b>Rules</b></a> ·
   <a href="https://www.npmjs.com/package/@litline/design"><b>npm</b></a>
 </p>
 
-Angular components on top of `@angular/cdk` for the Litline apps: Bia, Vitral, Block IO and the ones
-to come.
+Angular components on top of `@angular/cdk` for the [Litline](https://litline.dev/en/) apps: [Bia](https://litline.dev/en/bia/),
+[Vitral](https://litline.dev/en/vitral/), [Block IO](https://litline.dev/en/block-io/) and the ones to come.
 
 The case has no color, it is light by day and black by night. Color is a signal: each app has one
 lit color, and a lit line always says something.
