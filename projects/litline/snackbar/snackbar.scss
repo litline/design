@@ -2,7 +2,15 @@
 
 .ll-snack-bar {
   max-width: min(560px, calc(100vw - 32px));
-  animation: ll-snack-in var(--ll-motion-line) both;
+  animation: ll-snack-in var(--ll-motion-line) backwards;
+  // A finger moves it to the sides. Up and down it is still the page.
+  touch-action: pan-y;
+  transition:
+    translate var(--ll-motion-line),
+    opacity var(--ll-motion-line);
+}
+.ll-snack-bar--dragged {
+  transition: none;
 }
 
 // The app speaks through the viewer.
@@ -40,5 +48,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ll-snack-bar {
     animation: none;
+    transition: none;
   }
 }

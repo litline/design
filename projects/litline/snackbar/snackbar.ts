@@ -17,13 +17,13 @@ import { LlIcon } from '@litline/design/icon';
 import { Observable, Subject } from 'rxjs';
 
 export interface LlSnackBarConfig<D = unknown> {
-  /** Milliseconds before it hides itself. 0 keeps it until dismissed. Default 5000 (0 with an action). */
+  /** Milliseconds before it hides itself. 0 keeps it until dismissed. Default 5000 (10000 with an action). */
   duration?: number;
   /** Color of the spark. Default `info`. */
   color?: LlColor;
   /** Leading icon. */
   icon?: string;
-  /** Shows a close button. */
+  /** Shows a close button. Always there when it does not hide itself, and by default with an action. */
   dismissible?: boolean;
   politeness?: 'polite' | 'assertive' | 'off';
   horizontalPosition?: 'start' | 'center' | 'end';
@@ -39,6 +39,10 @@ export interface LlSnackBarDismiss {
 /** Data of a component opened with `openFromComponent`: `inject(LL_SNACK_BAR_DATA)`. */
 export const LL_SNACK_BAR_DATA = new InjectionToken<any>('LL_SNACK_BAR_DATA');
 
+/** How far it has to be dragged to throw it away, and from where it is a drag and not a press. */
+const SWIPE = 80;
+const DRAG = 8;
+
 /** App-wide defaults. */
 export const LL_SNACK_BAR_DEFAULT_OPTIONS = new InjectionToken<LlSnackBarConfig>(
   'LL_SNACK_BAR_DEFAULT_OPTIONS',
@@ -49,7 +53,9 @@ export class LlSnackBarRef<C = unknown> {
   instance!: C;
   private readonly afterDismissedSubject = new Subject<LlSnackBarDismiss>();
   private readonly actionSubject = new Subject<void>();
+  private readonly listeners = new AbortController();
   private timer: ReturnType<typeof setTimeout> | undefined;
+  private duration = 0;
   private dismissedByAction = false;
 
   constructor(
@@ -59,6 +65,7 @@ export class LlSnackBarRef<C = unknown> {
 
   dismiss(): void {
     clearTimeout(this.timer);
+    this.listeners.abort();
     if (!this.overlayRef.hasAttached()) return;
     this.overlayRef.dispose();
     this.afterDismissedSubject.next({ dismissedByAction: this.dismissedByAction });
@@ -82,8 +89,68 @@ export class LlSnackBarRef<C = unknown> {
 
   /** @internal */
   startTimer(duration: number): void {
+    this.duration = duration;
+    this.wait();
+  }
+
+  /** @internal It waits for whoever is reading it or about to press it, and it can be thrown to a side. */
+  listen(): void {
+    const pane = this.overlayRef.overlayElement;
+    const { signal } = this.listeners;
+    const hold = () => clearTimeout(this.timer);
+    let start: { id: number; x: number } | undefined;
+    let moved = 0;
+    const release = () => {
+      start = undefined;
+      moved = 0;
+      pane.classList.remove('ll-snack-bar--dragged');
+      pane.style.translate = pane.style.opacity = '';
+      this.wait();
+    };
+
+    pane.addEventListener('pointerenter', hold, { signal });
+    pane.addEventListener('pointerleave', () => start || this.wait(), { signal });
+    pane.addEventListener('focusin', hold, { signal });
+    pane.addEventListener('focusout', () => this.wait(), { signal });
+    pane.addEventListener(
+      'pointerdown',
+      ({ pointerId, pointerType, clientX }) => {
+        // With a mouse, dragging selects the text.
+        if (pointerType !== 'mouse' && !start) start = { id: pointerId, x: clientX };
+      },
+      { signal },
+    );
+    pane.addEventListener(
+      'pointermove',
+      ({ pointerId, clientX }) => {
+        if (start?.id !== pointerId) return;
+        const distance = clientX - start.x;
+        if (!moved && Math.abs(distance) < DRAG) return;
+        // From here on, letting it go is not a press on what is under the finger.
+        if (!moved) pane.setPointerCapture?.(pointerId);
+        moved = distance || 1;
+        hold();
+        pane.classList.add('ll-snack-bar--dragged');
+        pane.style.translate = `${distance}px`;
+        pane.style.opacity = `${Math.max(0.2, 1 - Math.abs(distance) / (SWIPE * 3))}`;
+      },
+      { signal },
+    );
+    pane.addEventListener(
+      'pointerup',
+      ({ pointerId }) => {
+        if (start?.id !== pointerId) return;
+        if (Math.abs(moved) >= SWIPE) this.dismiss();
+        else release();
+      },
+      { signal },
+    );
+    pane.addEventListener('pointercancel', release, { signal });
+  }
+
+  private wait(): void {
     clearTimeout(this.timer);
-    if (duration > 0) this.timer = setTimeout(() => this.dismiss(), duration);
+    if (this.duration > 0) this.timer = setTimeout(() => this.dismiss(), this.duration);
   }
 }
 
@@ -147,7 +214,8 @@ export class LlSimpleSnackBar {
 export class _LlSnackBarStyles {}
 
 /**
- * Brief status messages at the edge of the screen. One at a time; a new one replaces the old.
+ * Brief status messages at the edge of the screen. One at a time; a new one replaces the old. They
+ * leave by themselves, but not while somebody is on them, and a finger can throw them to a side.
  *
  *   inject(LlSnackBar).open('Session revoked', 'Undo', { color: 'error' }).onAction().subscribe(undo);
  */
@@ -164,7 +232,9 @@ export class LlSnackBar {
     action?: string,
     config: LlSnackBarConfig = {},
   ): LlSnackBarRef<LlSimpleSnackBar> {
-    const merged = { ...this.defaults, ...config };
+    const merged = { dismissible: !!action, ...this.defaults, ...config };
+    // Nothing stays on the screen without a way out.
+    merged.dismissible ||= merged.duration === 0;
     const ref = this.attach(
       LlSimpleSnackBar,
       merged,
@@ -227,7 +297,8 @@ export class LlSnackBar {
     // Announced through LiveAnnouncer, so the panel itself stays silent.
     ref.instance = overlayRef.attach(new ComponentPortal(component, null, injector)).instance;
 
-    ref.startTimer(config.duration ?? (hasAction ? 0 : 5000));
+    ref.startTimer(config.duration ?? (hasAction ? 10_000 : 5000));
+    ref.listen();
     ref.afterDismissed().subscribe(() => {
       if (this.current === ref) this.current = null;
     });
