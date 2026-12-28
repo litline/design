@@ -215,6 +215,32 @@ $thumb: 12px;
 .ll-player__cover {
   grid-area: cover;
 }
+.ll-player__swipe {
+  grid-area: cover-start / cover-start / names-end / names-end;
+  min-width: 0;
+  // It leaves by the edge of the bar, and not by a line that nobody sees.
+  margin-inline-start: -14px;
+}
+.ll-player__song {
+  position: relative;
+  display: grid;
+  grid-template: 'cover title' 1fr 'cover line' 1fr / 56px minmax(0, 1fr);
+  justify-items: start;
+  column-gap: 16px;
+  padding-inline-start: 14px;
+
+  > .ll-cover {
+    grid-row: span 2;
+  }
+  > .ll-player__title {
+    align-self: end;
+  }
+  > .ll-player__title:is(a, button)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
 .ll-player__names {
   grid-area: names;
   display: flex;
@@ -273,6 +299,14 @@ $thumb: 12px;
     grid-template: 'cover names actions controls' auto / 44px minmax(0, 1fr) auto auto;
     column-gap: 12px;
     padding: 9px 12px 8px 10px;
+  }
+  .ll-player__swipe {
+    margin-inline-start: -10px;
+  }
+  .ll-player__song {
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 12px;
+    padding-inline-start: 10px;
   }
   .ll-player__wide {
     display: none !important;

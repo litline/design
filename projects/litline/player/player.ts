@@ -231,12 +231,26 @@ export class LlPlaying {
  *     <ll-seek [value]="time()" [max]="song().duration" (seek)="go($event)" />
  *     <ng-container llPlayerActions>…</ng-container>
  *   </ll-player>
+ *
+ * To change the song with a finger, the cover and the names go inside of an `ll-swipe`, in an
+ * `llPlayerSong`:
+ *
+ *   <ll-swipe [previous]="before()" [current]="song()" [next]="after()" (swiped)="go($event)">
+ *     <ng-template [llSwipePane]="song()" let-song>
+ *       <div llPlayerSong>
+ *         <ll-cover [src]="song.cover" [name]="song.album" loading="eager" />
+ *         <a llPlayerTitle routerLink="…">{{ song.name }}</a>
+ *         <span llPlayerLine>{{ song.artist }}</span>
+ *       </div>
+ *     </ng-template>
+ *   </ll-swipe>
  */
 @Component({
   selector: 'll-player',
   exportAs: 'llPlayer',
   template: `
     <div class="ll-player__bar">
+      <div class="ll-player__swipe"><ng-content select="ll-swipe" /></div>
       <div class="ll-player__cover"><ng-content select="ll-cover" /></div>
       <div class="ll-player__names">
         <ng-content select="[llPlayerTitle]" />
@@ -253,6 +267,10 @@ export class LlPlaying {
   host: { class: 'll-player', role: 'region' },
 })
 export class LlPlayer {}
+
+/** The cover and the names together, to move them. A press on any of it is one on its title. */
+@Directive({ selector: '[llPlayerSong]', host: { class: 'll-player__song' } })
+export class LlPlayerSong {}
 
 /** Name of what is playing. */
 @Directive({ selector: '[llPlayerTitle]', host: { class: 'll-player__title' } })
@@ -275,4 +293,5 @@ export const LL_PLAYER = [
   LlPlayButton,
   LlSeek,
   LlPlaying,
+  LlPlayerSong,
 ] as const;

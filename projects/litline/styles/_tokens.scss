@@ -149,6 +149,8 @@ $type-names: map.keys($_type-scale);
 
     --ll-motion-fast: 140ms ease-out;
     --ll-motion-line: 320ms cubic-bezier(0.4, 0, 0.2, 1);
+    // What a hand moves or lets go of: it leaves at once, and brakes.
+    --ll-motion-glide: 380ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   // Scheme overrides. Put them on <html> or on any subtree.

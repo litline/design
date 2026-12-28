@@ -20,6 +20,10 @@
   &:hover:not(.ll-track--disabled) {
     background: var(--ll-hover);
   }
+  // The press is seen before the sound arrives.
+  &:active:not(.ll-track--disabled) .ll-track__play > * {
+    scale: 0.82;
+  }
 
   > .ll-cover {
     width: 40px;
@@ -59,6 +63,9 @@
   }
   > * {
     grid-area: 1 / 1;
+    transition:
+      opacity var(--ll-motion-fast),
+      scale var(--ll-motion-glide);
   }
 }
 .ll-track__rest {
@@ -140,5 +147,11 @@
   .ll-track__names,
   .ll-track__time {
     @include ll.disabled;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ll-track__play > * {
+    transition: none;
+    scale: none !important;
   }
 }

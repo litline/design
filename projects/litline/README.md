@@ -81,7 +81,7 @@ import { LL_VIEWER } from '@litline/design/viewer';
 | Foundations | `core` (theme, intl, option, date adapter), `icon`, `divider` |
 | Actions | `button`, `clipboard`, `badge` |
 | Forms | `form-field`, `input`, `select`, `autocomplete`, `chips`, `checkbox`, `radio`, `slide-toggle`, `button-toggle`, `slider`, `datepicker`, `otp-input` |
-| Layout and navigation | `card`, `toolbar`, `tabs`, `menu`, `sidenav`, `stepper`, `paginator`, `list`, `expansion`, `tree`, `shelf`, `bottom-nav`, `reorder` |
+| Layout and navigation | `card`, `toolbar`, `tabs`, `menu`, `sidenav`, `stepper`, `paginator`, `list`, `expansion`, `tree`, `shelf`, `swipe`, `bottom-nav`, `reorder` |
 | Music | `cover`, `groove`, `player`, `tracks`, `glyph` |
 | Files and data | `viewer`, `tag`, `folder`, `parts`, `dropzone`, `table`, `sort` |
 | Feedback and overlays | `alert`, `progress-bar`, `progress-spinner`, `meter`, `dialog`, `bottom-sheet`, `snackbar`, `tooltip` |

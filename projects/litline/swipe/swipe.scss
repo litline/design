@@ -1,0 +1,40 @@
+.ll-swipe {
+  display: grid;
+  // How far one is from the other.
+  column-gap: var(--ll-swipe-gap, 24px);
+  min-width: 0;
+  overflow-x: clip;
+  // Up and down is still for the page.
+  touch-action: pan-y pinch-zoom;
+
+  &--disabled {
+    touch-action: auto;
+  }
+  &--dragged {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+.ll-swipe__rail {
+  display: grid;
+  grid-area: 1 / 1;
+  min-width: 0;
+
+  .ll-swipe--dragged > & {
+    will-change: translate;
+  }
+}
+.ll-swipe__pane {
+  grid-area: 1 / 1;
+  min-width: 0;
+  translate: calc(var(--ll-swipe-slot) * (100% + var(--ll-swipe-gap, 24px)));
+
+  &--new {
+    animation: ll-appear var(--ll-motion-line);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ll-swipe__pane--new {
+    animation: none;
+  }
+}

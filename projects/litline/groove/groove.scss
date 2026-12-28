@@ -60,6 +60,9 @@
     stroke: var(--ll-app);
   }
 }
+.ll-groove--jumped :is(.ll-groove__record, .ll-groove__line) {
+  transition: none;
+}
 // It still shows how far it is, without turning.
 @media (prefers-reduced-motion: reduce) {
   .ll-groove__record,

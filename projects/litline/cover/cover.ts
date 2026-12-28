@@ -10,6 +10,9 @@ import {
 } from '@angular/core';
 import { coverGrooves } from './grooves';
 
+/** Ms until which an image was already in the browser, and nobody has seen its place empty. */
+const INSTANT = 80;
+
 export type LlCoverShape = 'square' | 'round';
 
 /**
@@ -25,10 +28,11 @@ export type LlCoverShape = 'square' | 'round';
     @if (shownSrc(); as src) {
       <img
         alt=""
-        loading="lazy"
+        [loading]="loading()"
         decoding="async"
         draggable="false"
         [src]="src"
+        (load)="arrive($event)"
         (error)="failed.set(true)"
       />
     } @else {
@@ -59,13 +63,27 @@ export class LlCover {
   readonly size = input<number | undefined, unknown>(undefined, {
     transform: (v: unknown) => (v == null || v === '' ? undefined : numberAttribute(v)),
   });
+  /** `eager` for the one that is about to be seen, as at a side of `ll-swipe`. */
+  readonly loading = input<'lazy' | 'eager'>('lazy');
   /** Only when no text next to it says what it is. */
   readonly ariaLabel = input<string | null>(null, { alias: 'aria-label' });
+
+  private readonly born = Date.now();
 
   // Another image is another chance.
   protected readonly failed = linkedSignal({ source: this.src, computation: () => false });
   protected readonly shownSrc = computed(() => (this.failed() ? null : this.src()));
   protected readonly grooves = computed(() => coverGrooves(this.name()));
+
+  /** One that took its time does not appear all at once. */
+  protected arrive({ target }: Event): void {
+    if (Date.now() - this.born > INSTANT) {
+      (target as HTMLImageElement).animate?.(
+        { opacity: [0, 1] },
+        { duration: 200, easing: 'ease-out' },
+      );
+    }
+  }
 }
 
 /**

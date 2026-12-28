@@ -4,12 +4,15 @@ import {
   Component,
   computed,
   input,
+  linkedSignal,
   numberAttribute,
   ViewEncapsulation,
 } from '@angular/core';
 import { lengthAt, PIVOT, spiral, tipAt, TURNS } from './spiral';
 
 const SPIRAL = spiral();
+/** Seconds from which it is not the time that goes by: somebody moved the song, or it is another one. */
+const JUMP = 2;
 
 /**
  * What is playing, as a record: a single groove from the edge to the label. The needle runs along it
@@ -55,6 +58,7 @@ const SPIRAL = spiral();
     class: 'll-groove',
     'aria-hidden': 'true',
     '[class.ll-groove--playing]': 'playing()',
+    '[class.ll-groove--jumped]': 'step().jumped',
   },
 })
 export class LlGroove {
@@ -67,6 +71,13 @@ export class LlGroove {
   /** The needle is lit while it plays. */
   readonly playing = input(false, { transform: booleanAttribute });
 
+  protected readonly step = linkedSignal<number, { value: number; jumped: boolean }>({
+    source: this.value,
+    computation: (value, before) => ({
+      value,
+      jumped: !!before && Math.abs(value - before.value.value) > JUMP,
+    }),
+  });
   protected readonly line = SPIRAL;
   protected readonly pivot = PIVOT;
   protected readonly played = computed(() => this.part(this.value()));

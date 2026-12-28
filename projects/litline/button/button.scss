@@ -16,7 +16,8 @@
   transition:
     background-color var(--ll-motion-fast),
     border-color var(--ll-motion-fast),
-    opacity var(--ll-motion-fast);
+    opacity var(--ll-motion-fast),
+    scale var(--ll-motion-glide);
   --ll-icon-size: 19px;
 
   &:active:not(:disabled, [aria-disabled='true']) {
@@ -69,6 +70,12 @@
   flex: none;
   width: var(--_height);
   height: var(--_height);
+
+  // It gives under the finger, and comes back slower than it went.
+  &:active:not(:disabled, [aria-disabled='true']) {
+    scale: 0.9;
+    transition-duration: 140ms, 140ms, 140ms, 90ms;
+  }
 }
 
 // Appearances. Colors come from `.ll-color-*` (`--ll-c-*`).
@@ -143,6 +150,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .ll-button--icon:active:not(:disabled) {
+    scale: none;
+  }
   .ll-button--loading::after {
     width: 100%;
     animation: none;

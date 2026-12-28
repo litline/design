@@ -46,6 +46,11 @@
   // The record goes behind the cover, not behind the page.
   isolation: isolate;
   margin-bottom: 10px;
+  transition: scale var(--ll-motion-glide);
+
+  .ll-cover-tile:active > & {
+    scale: 0.97;
+  }
 
   .ll-cover-tile--square > &::before {
     content: '';
@@ -94,7 +99,9 @@
   text-align: center;
 }
 @media (prefers-reduced-motion: reduce) {
+  .ll-cover-tile__art,
   .ll-cover-tile__art::before {
     transition: none !important;
+    scale: none !important;
   }
 }
