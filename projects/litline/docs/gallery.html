@@ -16,7 +16,7 @@
           <ll-logo size="52" /><ll-logo size="52" app="bia" /><ll-logo
             size="52"
             app="vitral"
-          /><ll-logo size="52" app="block-io" />
+          /><ll-logo size="52" app="block-io" /><ll-logo size="52" app="surco" />
         </div>
       </gallery-item>
     </div>
@@ -65,6 +65,50 @@
         <ll-dropzone class="gallery__fill"
           ><ll-icon>upload</ll-icon><strong>Drop your files here</strong></ll-dropzone
         >
+      </gallery-item>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="ll-headline-md">Music</h2>
+    <div class="gallery__grid">
+      <gallery-item name="Cover" page="cover" text="With no picture, it draws its own grooves.">
+        <div class="ll-story-row">
+          <ll-cover size="64" name="Marea baja" [src]="cover" />
+          <ll-cover size="64" name="Ensayo general" />
+          <ll-cover size="64" name="Sala Norte" shape="round" />
+        </div>
+      </gallery-item>
+      <gallery-item name="Groove" page="groove" text="A record that the time turns.">
+        <ll-groove style="width: 150px" [value]="96" [max]="243" [buffer]="150" playing>
+          <ll-cover name="Marea baja" [src]="cover" shape="round" />
+        </ll-groove>
+      </gallery-item>
+      <gallery-item name="Player" page="player" text="The bar, the time and the play button.">
+        <ll-player class="gallery__fill" aria-label="Player">
+          <ll-cover name="Marea baja" [src]="cover" />
+          <span llPlayerTitle>Marea baja</span>
+          <span llPlayerLine>Sala Norte</span>
+          <button llPlayerControls ll-play-button playing></button>
+          <ll-seek [value]="96" [max]="243" [buffer]="150" />
+        </ll-player>
+      </gallery-item>
+      <gallery-item name="Tracks" page="tracks" text="The songs of a record, a list or a queue.">
+        <ol ll-track-list class="gallery__fill">
+          <li ll-track number="1" name="El último ferry" duration="187" onDevice>
+            <span llTrackLine>Sala Norte</span>
+          </li>
+          <li ll-track number="2" name="Marea baja" duration="243" state="playing">
+            <span llTrackLine>Sala Norte</span>
+          </li>
+        </ol>
+      </gallery-item>
+      <gallery-item name="Glyph" page="glyph" text="Music symbols, drawn like the logos.">
+        <div class="ll-story-row">
+          @for (name of glyphs; track name) {
+            <ll-glyph [name]="name" size="30" lit />
+          }
+        </div>
       </gallery-item>
     </div>
   </section>
@@ -281,6 +325,20 @@
             ><ll-icon>{{ node.icon }}</ll-icon> {{ node.name }}</ll-tree-node
           >
         </ll-tree>
+      </gallery-item>
+      <gallery-item name="Shelf" page="shelf" text="A row that goes on to the side.">
+        <ll-shelf label="Just in" class="gallery__fill" style="--ll-shelf-item: 84px">
+          @for (name of ['Persianas', 'Plaza de abajo', 'Ensayo general', 'Cinta']; track name) {
+            <ll-cover [name]="name" />
+          }
+        </ll-shelf>
+      </gallery-item>
+      <gallery-item name="Bottom nav" page="bottom-nav" text="The screens of an app, on a phone.">
+        <nav ll-bottom-nav aria-label="Screens" class="gallery__fill">
+          <button ll-bottom-nav-item active><ll-icon>home</ll-icon> Home</button>
+          <button ll-bottom-nav-item><ll-icon>search</ll-icon> Search</button>
+          <button ll-bottom-nav-item><ll-icon>library_music</ll-icon> Yours</button>
+        </nav>
       </gallery-item>
     </div>
   </section>

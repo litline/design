@@ -1,0 +1,64 @@
+@use '../styles/mixins' as ll;
+
+.ll-shelf {
+  display: block;
+  min-width: 0;
+}
+.ll-shelf__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 30px;
+  margin-bottom: 14px;
+}
+.ll-shelf__label {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  @include ll.type(headline-md);
+}
+.ll-shelf__aside {
+  @include ll.type(body-sm);
+  @include ll.focus-ring;
+  color: var(--ll-ink-soft);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+
+  &:hover {
+    color: var(--ll-ink);
+  }
+}
+.ll-shelf__arrows {
+  display: flex;
+  gap: 2px;
+
+  // A finger drags the row.
+  @media (hover: none) {
+    display: none;
+  }
+}
+.ll-shelf__row {
+  // Room for the focus ring, that the scroll would cut. At the sides it can go on to the edge of the
+  // screen.
+  --_air: 7px;
+  --_bleed: max(var(--_air), var(--ll-shelf-bleed, 0px));
+  display: grid;
+  grid-auto-columns: var(--ll-shelf-item, 172px);
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: 24px;
+  margin: calc(-1 * var(--_air)) calc(-1 * var(--_bleed));
+  padding: var(--_air) var(--_bleed);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--_bleed);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+
+  > * {
+    scroll-snap-align: start;
+  }
+  &:focus-visible {
+    @include ll.focused(0);
+  }
+}

@@ -10,6 +10,7 @@ import type { LlAppName } from './drawing';
     [app]="app()"
     [loading]="loading()"
     [size]="size()"
+    [through]="through()"
     (settled)="settled = settled + 1"
   />`,
 })
@@ -17,6 +18,7 @@ class Host {
   readonly app = signal<LlAppName | null>(null);
   readonly loading = signal(false);
   readonly size = signal(48);
+  readonly through = signal(false);
   settled = 0;
 }
 
@@ -99,6 +101,65 @@ describe('LlLogo', () => {
     host.app.set('vitral');
     advance(8000);
     expect(drawn()).toEqual(paths('vitral'));
+  });
+
+  /** Whether some frame until the end is the logo of an app, still or as the start of another. */
+  function passes(app: LlAppName, page: ReturnType<typeof create>) {
+    const own = paths(app).at(-1);
+    let seen = false;
+    page.fixture.detectChanges();
+    for (let i = 0; i < 1000 && frames.size; i++) {
+      page.advance(16);
+      if (page.drawn().at(-1) === own && frames.size) seen = true;
+    }
+    return seen;
+  }
+
+  it('goes straight from an app to the one built on it, and back', () => {
+    const page = create((h) => h.app.set('vitral'));
+    page.host.app.set('surco');
+    page.advance(1000);
+    expect(page.element.querySelector('.ll-logo__light')).toBeNull();
+    page.advance(1500);
+    expect(page.drawn()).toEqual(paths('surco'));
+
+    page.host.app.set('vitral');
+    page.advance(800);
+    expect(page.element.querySelector('.ll-logo__light')).toBeNull();
+    page.advance(2000);
+    expect(page.drawn()).toEqual(paths('vitral'));
+    expect(frames.size).toBe(0);
+  });
+
+  it('passes through the app below only when asked', () => {
+    const direct = create();
+    direct.host.app.set('surco');
+    expect(passes('vitral', direct)).toBe(false);
+    expect(direct.drawn()).toEqual(paths('surco'));
+
+    const first = create((h) => h.through.set(true));
+    const before = first.host.settled;
+    first.host.app.set('surco');
+    first.fixture.detectChanges();
+    // It never says the name of the app it passes through.
+    expect(first.element.getAttribute('aria-label')).toBe('Surco');
+    expect(passes('vitral', first)).toBe(true);
+    expect(first.drawn()).toEqual(paths('surco'));
+    expect(first.host.settled).toBe(before + 1);
+  });
+
+  it('turns back in the middle of any change', () => {
+    const { host, drawn, advance } = create((h) => h.through.set(true));
+    host.app.set('surco');
+    advance(2600);
+    host.app.set('bia');
+    advance(9000);
+    expect(drawn()).toEqual(paths('bia'));
+    host.app.set('surco');
+    advance(500);
+    host.app.set(null);
+    advance(9000);
+    expect(drawn()).toEqual(paths(null));
   });
 
   it('waits as Litline while loading, then turns into the app', () => {

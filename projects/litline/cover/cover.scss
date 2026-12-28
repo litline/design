@@ -1,0 +1,100 @@
+@use '../styles/mixins' as ll;
+
+.ll-cover {
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--ll-radius);
+  background: var(--ll-glass);
+
+  > img,
+  > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  path {
+    fill: none;
+    stroke: var(--ll-glass-soft);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    opacity: 0.62;
+  }
+
+  &--round {
+    border-radius: 50%;
+  }
+}
+
+.ll-cover-tile {
+  @include ll.button-reset;
+  @include ll.focus-ring(5px);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  color: var(--ll-ink);
+  text-align: start;
+}
+.ll-cover-tile__art {
+  position: relative;
+  // The record goes behind the cover, not behind the page.
+  isolation: isolate;
+  margin-bottom: 10px;
+
+  .ll-cover-tile--square > &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 4%;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+      circle,
+      var(--ll-glass) 0 3px,
+      var(--ll-glass-off) 3px 4px
+    );
+    transition: translate var(--ll-motion-line);
+  }
+  .ll-cover-tile--square:is(:hover, :focus-visible, .ll-cover-tile--active) > &::before {
+    translate: 13% 0;
+
+    [dir='rtl'] & {
+      translate: -13% 0;
+    }
+  }
+}
+.ll-cover-tile__name,
+.ll-cover-tile__line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ll-cover-tile__name {
+  @include ll.type(label-md);
+  font-size: 15px;
+
+  .ll-cover-tile:hover > & {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .ll-cover-tile--active > & {
+    color: var(--ll-app-text);
+  }
+}
+.ll-cover-tile__line {
+  @include ll.caption;
+}
+.ll-cover-tile--round {
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ll-cover-tile__art::before {
+    transition: none !important;
+  }
+}

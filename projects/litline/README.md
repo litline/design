@@ -25,7 +25,7 @@
 </p>
 
 Angular components on top of `@angular/cdk` for the [Litline](https://litline.dev/en/) apps: [Bia](https://litline.dev/en/bia/),
-[Vitral](https://litline.dev/en/vitral/), [Block IO](https://litline.dev/en/block-io/) and the ones to come.
+[Vitral](https://litline.dev/en/vitral/), [Block IO](https://litline.dev/en/block-io/), [Surco](https://litline.dev/en/surco/) and the ones to come.
 
 The case has no color, it is light by day and black by night. Color is a signal: each app has one
 lit color, and a lit line always says something.
@@ -81,11 +81,13 @@ import { LL_VIEWER } from '@litline/design/viewer';
 | Foundations | `core` (theme, intl, option, date adapter), `icon`, `divider` |
 | Actions | `button`, `clipboard`, `badge` |
 | Forms | `form-field`, `input`, `select`, `autocomplete`, `chips`, `checkbox`, `radio`, `slide-toggle`, `button-toggle`, `slider`, `datepicker`, `otp-input` |
-| Layout and navigation | `card`, `toolbar`, `tabs`, `menu`, `sidenav`, `stepper`, `paginator`, `list`, `expansion`, `tree` |
+| Layout and navigation | `card`, `toolbar`, `tabs`, `menu`, `sidenav`, `stepper`, `paginator`, `list`, `expansion`, `tree`, `shelf`, `bottom-nav`, `reorder` |
+| Music | `cover`, `groove`, `player`, `tracks`, `glyph` |
 | Files and data | `viewer`, `tag`, `folder`, `parts`, `dropzone`, `table`, `sort` |
 | Feedback and overlays | `alert`, `progress-bar`, `progress-spinner`, `meter`, `dialog`, `bottom-sheet`, `snackbar`, `tooltip` |
 
-A new app can bring its own drawing to `ll-logo`: pass an `LlAppLogo` to `app`.
+A new app can bring its own drawing to `ll-logo`: pass an `LlAppLogo` to `app`. If it is built on another
+one, say which in `on`, and with `through` the logo draws both.
 
 The Storybook has the rules, every component, and what changes when you come from shell-84 or
 lucernario.

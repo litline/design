@@ -12,6 +12,7 @@ const CDK = [
   'coercion',
   'collections',
   'dialog',
+  'drag-drop',
   'keycodes',
   'layout',
   'listbox',

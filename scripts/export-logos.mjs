@@ -10,8 +10,20 @@ import * as logo from '../projects/litline/logo/drawing.ts';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '../assets');
 const THEMES = {
-  light: { ink: '#191a19', bia: '#12a066', vitral: '#1787c4', 'block-io': '#e8641b' },
-  dark: { ink: '#e8e6df', bia: '#3fd996', vitral: '#46bdf5', 'block-io': '#ff8a3d' },
+  light: {
+    ink: '#191a19',
+    bia: '#12a066',
+    vitral: '#1787c4',
+    'block-io': '#e8641b',
+    surco: '#1787c4',
+  },
+  dark: {
+    ink: '#e8e6df',
+    bia: '#3fd996',
+    vitral: '#46bdf5',
+    'block-io': '#ff8a3d',
+    surco: '#46bdf5',
+  },
 };
 const CASE = '#161717';
 

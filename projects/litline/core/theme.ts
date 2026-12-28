@@ -16,8 +16,8 @@ import {
 /** `system` follows `prefers-color-scheme`; `light` and `dark` force a scheme. */
 export type LlThemeMode = 'system' | 'light' | 'dark';
 
-/** Apps with a color of their own. */
-export type LlAppId = 'bia' | 'vitral' | 'block-io';
+/** Apps with a known color. Surco has the one of Vitral, because it is built on it. */
+export type LlAppId = 'bia' | 'vitral' | 'block-io' | 'surco';
 
 export interface LlThemeOptions {
   /** App that lends its color to lines and sparks. Without it they are blue. */

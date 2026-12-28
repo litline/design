@@ -22,6 +22,21 @@ export class LlIntl {
   removeTag = 'Remove tag';
   partsLabel = (done: number, total: number) => `${done} of ${total} parts`;
 
+  // Player and lists
+  play = 'Play';
+  pause = 'Pause';
+  playing = 'Playing';
+  paused = 'Paused';
+  seek = 'Position';
+  timeOf = (time: string, total: string) => `${time} of ${total}`;
+  playTrack = (name: string) => `Play ${name}`;
+  pauseTrack = (name: string) => `Pause ${name}`;
+  onDevice = 'On this device';
+  reorder = 'Move, with the up and down arrows';
+  movedTo = (position: number, total: number) => `Position ${position} of ${total}`;
+  scrollBack = 'Back';
+  scrollForward = 'Forward';
+
   // Paginator
   itemsPerPage = 'Items per page';
   firstPage = 'First page';

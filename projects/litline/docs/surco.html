@@ -1,0 +1,213 @@
+<div class="surco ll-app-surco">
+  <aside class="surco__side">
+    <span class="surco__brand"><ll-logo app="surco" size="30" aria-label="" /> Surco</span>
+    <ll-nav-list aria-label="Screens" role="navigation">
+      @for (item of screens; track item.label) {
+        <button
+          ll-list-item
+          [activated]="$index === here() && !open()"
+          (click)="here.set($index); open.set(false)"
+        >
+          <ll-icon llListItemIcon>{{ item.icon }}</ll-icon>
+          <span llListItemTitle>{{ item.label }}</span>
+        </button>
+      }
+      <span llSubheader>Your lists</span>
+      <button ll-list-item>
+        <ll-glyph llListItemIcon name="playlist" />
+        <span llListItemTitle>For the car</span>
+        <span llListItemMeta>42</span>
+      </button>
+      <button ll-list-item>
+        <ll-glyph llListItemIcon name="smart-list" />
+        <span llListItemTitle>Pop of the 60s</span>
+        <span llListItemMeta>117</span>
+      </button>
+      <button ll-list-item>
+        <ll-glyph llListItemIcon name="crossing" />
+        <span llListItemTitle>Sala Norte and Clara</span>
+        <span llListItemMeta>9</span>
+      </button>
+    </ll-nav-list>
+  </aside>
+
+  <main class="surco__main">
+    @if (open()) {
+      <section class="surco__now" aria-label="Playing">
+        <div class="surco__record">
+          <ll-groove
+            [value]="time()"
+            [max]="song().duration"
+            [buffer]="time() + 60"
+            [playing]="playing()"
+          >
+            <ll-cover shape="round" [src]="album.cover" [name]="album.name" />
+          </ll-groove>
+          <div>
+            <h1 class="ll-headline-lg">{{ song().name }}</h1>
+            <p class="ll-body-md surco__soft">{{ song().artist }} · {{ album.name }}</p>
+          </div>
+          <!-- The bar of a phone has no room for these. -->
+          <div class="surco__controls">
+            <ll-seek
+              [value]="time()"
+              [max]="song().duration"
+              [buffer]="time() + 60"
+              (seek)="time.set($event)"
+            />
+            <button ll-icon-button="text" aria-label="Shuffle"><ll-icon>shuffle</ll-icon></button>
+            <button ll-icon-button="text" aria-label="Previous" (click)="change(-1)">
+              <ll-icon fill>skip_previous</ll-icon>
+            </button>
+            <button ll-icon-button="text" aria-label="Next" (click)="change(1)">
+              <ll-icon fill>skip_next</ll-icon>
+            </button>
+            <button ll-icon-button="text" aria-label="Repeat"><ll-icon>repeat</ll-icon></button>
+          </div>
+        </div>
+        <div class="surco__queue">
+          <h2 class="ll-title-md">Queue</h2>
+          <ol ll-track-list llReorder (reordered)="move($event)">
+            @for (next of queue(); track next.id) {
+              <li
+                ll-track
+                llReorderItem
+                [number]="$index + 1"
+                [name]="next.name"
+                [duration]="next.duration"
+                [state]="stateOf(next)"
+                [onDevice]="!!next.kept"
+                (toggled)="toggle(next)"
+              >
+                <button llReorderHandle llTrackStart></button>
+                <span llTrackLine>{{ next.artist }}</span>
+              </li>
+            }
+          </ol>
+        </div>
+      </section>
+    } @else if (here() === 1) {
+      <header class="surco__album">
+        <ll-cover [src]="album.cover" [name]="album.name" />
+        <div>
+          <p class="ll-body-sm surco__soft surco__kind">
+            <ll-glyph name="album" size="17" /> Album · {{ album.year }}
+          </p>
+          <h1 class="ll-display-lg">{{ album.name }}</h1>
+          <p class="ll-body-md surco__soft">{{ album.artist }}, 6 songs, 23 min</p>
+          <div class="surco__actions">
+            <button ll-button="filled" (click)="toggle(song())">
+              <ll-icon fill>{{ playing() ? 'pause' : 'play_arrow' }}</ll-icon>
+              {{ playing() ? 'Pause' : 'Play' }}
+            </button>
+            <button ll-button><ll-glyph name="offline" /> Keep here</button>
+            <button ll-icon-button aria-label="Favorite"><ll-icon>favorite</ll-icon></button>
+          </div>
+        </div>
+      </header>
+      <ol ll-track-list>
+        @for (track of songs; track track.id) {
+          <li
+            ll-track
+            [number]="$index + 1"
+            [name]="track.name"
+            [duration]="track.duration"
+            [state]="stateOf(track)"
+            [onDevice]="!!track.kept"
+            [disabled]="!!track.gone"
+            (toggled)="toggle(track)"
+          >
+            <span llTrackLine>{{ track.artist }}</span>
+            <button llTrackAction ll-icon-button="text" size="sm" aria-label="More">
+              <ll-icon>more_horiz</ll-icon>
+            </button>
+          </li>
+        }
+      </ol>
+    } @else {
+      <ll-shelf label="Just in">
+        <a llShelfAside href="#" (click)="$event.preventDefault()">See all</a>
+        @for (album of albums; track album.name) {
+          <button
+            ll-cover-tile
+            [name]="album.name"
+            [line]="album.artist + ' · ' + album.year"
+            [src]="album.cover"
+            [active]="$first && playing()"
+            (click)="here.set(1)"
+          ></button>
+        }
+      </ll-shelf>
+      <ll-shelf label="Artists">
+        @for (name of artists; track name) {
+          <button ll-cover-tile shape="round" [name]="name"></button>
+        }
+      </ll-shelf>
+      <ll-shelf label="For the night">
+        @for (album of night; track album.name) {
+          <button
+            ll-cover-tile
+            [name]="album.name"
+            [line]="album.artist"
+            [src]="album.cover"
+          ></button>
+        }
+      </ll-shelf>
+    }
+  </main>
+
+  <footer class="surco__foot">
+    <ll-player aria-label="Player">
+      <ll-cover [src]="album.cover" [name]="album.name" />
+      <button class="surco__link" llPlayerTitle (click)="open.set(!open())">
+        {{ song().name }}
+      </button>
+      <span llPlayerLine>{{ song().artist }}</span>
+      <ng-container llPlayerControls>
+        <button ll-icon-button="text" llPlayerWide aria-label="Shuffle">
+          <ll-icon>shuffle</ll-icon>
+        </button>
+        <button ll-icon-button="text" llPlayerWide aria-label="Previous" (click)="change(-1)">
+          <ll-icon fill>skip_previous</ll-icon>
+        </button>
+        <button ll-play-button [playing]="playing()" (click)="playing.set(!playing())"></button>
+        <button ll-icon-button="text" aria-label="Next" (click)="change(1)">
+          <ll-icon fill>skip_next</ll-icon>
+        </button>
+        <button ll-icon-button="text" llPlayerWide aria-label="Repeat">
+          <ll-icon>repeat</ll-icon>
+        </button>
+      </ng-container>
+      <ll-seek
+        [value]="time()"
+        [max]="song().duration"
+        [buffer]="time() + 60"
+        (seek)="time.set($event)"
+      />
+      <ng-container llPlayerActions>
+        <button ll-icon-button="text" llPlayerWide aria-label="Favorite">
+          <ll-icon>favorite</ll-icon>
+        </button>
+        <button
+          ll-icon-button="text"
+          aria-label="Playing and queue"
+          [attr.aria-pressed]="open()"
+          (click)="open.set(!open())"
+        >
+          <ll-glyph name="needle" [lit]="open()" />
+        </button>
+      </ng-container>
+    </ll-player>
+    <nav ll-bottom-nav aria-label="Screens" class="surco__phone">
+      @for (item of screens; track item.label) {
+        <button
+          ll-bottom-nav-item
+          [active]="$index === here() && !open()"
+          (click)="here.set($index); open.set(false)"
+        >
+          <ll-icon>{{ item.icon }}</ll-icon> {{ item.label }}
+        </button>
+      }
+    </nav>
+  </footer>
+</div>

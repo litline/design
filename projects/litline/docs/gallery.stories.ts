@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@a
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { LlAlert } from '@litline/design/alert';
 import { LlBadge, LlBadgeDirective, LlSpark } from '@litline/design/badge';
+import { LL_BOTTOM_NAV } from '@litline/design/bottom-nav';
 import { LlButton, LlIconButton } from '@litline/design/button';
 import { LL_BUTTON_TOGGLE } from '@litline/design/button-toggle';
 import { LL_CARD } from '@litline/design/card';
@@ -9,12 +10,15 @@ import { LlCheckbox } from '@litline/design/checkbox';
 import { LL_CHIPS } from '@litline/design/chips';
 import { LlCopyButton } from '@litline/design/clipboard';
 import { LlOption } from '@litline/design/core';
+import { LL_COVER } from '@litline/design/cover';
 import { LlCalendar } from '@litline/design/datepicker';
 import { LlDivider } from '@litline/design/divider';
 import { LlDropzone } from '@litline/design/dropzone';
 import { LL_EXPANSION } from '@litline/design/expansion';
 import { LlRule } from '@litline/design/folder';
 import { LL_FORM_FIELD_DIRECTIVES } from '@litline/design/form-field';
+import { LL_GLYPHS, LlGlyph, LlGlyphName } from '@litline/design/glyph';
+import { LlGroove } from '@litline/design/groove';
 import { LlIcon } from '@litline/design/icon';
 import { LlInput, LlPasswordToggle } from '@litline/design/input';
 import { LL_LIST } from '@litline/design/list';
@@ -24,10 +28,12 @@ import { LlMeter } from '@litline/design/meter';
 import { LlOtpInput } from '@litline/design/otp-input';
 import { LlPaginator } from '@litline/design/paginator';
 import { LlParts } from '@litline/design/parts';
+import { LL_PLAYER } from '@litline/design/player';
 import { LlProgressBar } from '@litline/design/progress-bar';
 import { LlProgressSpinner } from '@litline/design/progress-spinner';
 import { LL_RADIO } from '@litline/design/radio';
 import { LlSelect } from '@litline/design/select';
+import { LL_SHELF } from '@litline/design/shelf';
 import { LL_SIDENAV } from '@litline/design/sidenav';
 import { LlSlideToggle } from '@litline/design/slide-toggle';
 import { LlSlider } from '@litline/design/slider';
@@ -36,9 +42,11 @@ import { LL_TABLE } from '@litline/design/table';
 import { LL_TABS } from '@litline/design/tabs';
 import { LlTag, LlTagSet } from '@litline/design/tag';
 import { LL_TOOLBAR } from '@litline/design/toolbar';
+import { LL_TRACKS } from '@litline/design/tracks';
 import { LL_TREE } from '@litline/design/tree';
 import { LL_VIEWER } from '@litline/design/viewer';
 import preview from '../.storybook/preview';
+import { ALBUMS } from './songs';
 
 /** One component of the gallery: a live, inert preview that links to its docs page. */
 @Component({
@@ -136,11 +144,20 @@ interface TreeItem {
     LlRule,
     LlTag,
     LlTagSet,
+    ...LL_BOTTOM_NAV,
+    ...LL_COVER,
+    LlGlyph,
+    LlGroove,
+    ...LL_PLAYER,
+    ...LL_SHELF,
+    ...LL_TRACKS,
   ],
   templateUrl: './gallery.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class ComponentGallery {
+  readonly cover = ALBUMS[0].cover;
+  readonly glyphs = Object.keys(LL_GLYPHS).slice(0, 5) as LlGlyphName[];
   readonly done = Array.from({ length: 74 }, (_, i) => i).filter((i) => i < 50 || i % 3);
   readonly active = [51, 57, 63, 76, 78];
   readonly date = new Date(2026, 5, 21);

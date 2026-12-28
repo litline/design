@@ -1,0 +1,72 @@
+// Dark by day and by night, like the viewer.
+.ll-groove {
+  color-scheme: dark;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+}
+// The time comes in small jumps, several per second: they are joined into one turn.
+.ll-groove__record {
+  width: 100%;
+  height: 100%;
+  transition: rotate 320ms linear;
+}
+.ll-groove__edge {
+  fill: var(--ll-glass);
+  stroke: var(--ll-glass-off);
+  stroke-width: 0.4;
+}
+.ll-groove__line {
+  fill: none;
+  stroke: var(--ll-glass-off);
+  stroke-width: 0.7;
+  transition: stroke-dasharray 320ms linear;
+
+  &--buffer {
+    stroke: color-mix(in oklab, var(--ll-glass-soft) 55%, var(--ll-glass));
+  }
+  &--played {
+    stroke: var(--ll-app);
+  }
+}
+.ll-groove__label {
+  position: absolute;
+  inset: 29%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.ll-groove__arm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  line {
+    stroke: var(--ll-gray);
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    transition: stroke var(--ll-motion-line);
+  }
+  .ll-groove--playing & line {
+    stroke: var(--ll-app);
+  }
+}
+// It still shows how far it is, without turning.
+@media (prefers-reduced-motion: reduce) {
+  .ll-groove__record,
+  .ll-groove__line {
+    transition: none;
+  }
+  .ll-groove__record {
+    rotate: none !important;
+  }
+}

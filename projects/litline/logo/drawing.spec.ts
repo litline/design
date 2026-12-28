@@ -1,5 +1,6 @@
 import {
   appLogo,
+  handover,
   LIGHT_COLORS,
   lightStops,
   litline,
@@ -42,6 +43,35 @@ describe('logo drawing', () => {
       }
     });
   }
+
+  // Any app can be built on any other, also on one whose core is a face.
+  const pairs = apps.flatMap(([a, from]) =>
+    apps.filter(([b]) => a !== b).map(([b, to]) => [a, b, from, to] as const),
+  );
+  it.each(pairs)('goes from %s to %s without a jump at the ends', (_a, _b, from, to) => {
+    for (const compact of [false, true]) {
+      expect(handover(from, to, 0, compact)).toEqual(appLogo(from, compact));
+      expect(handover(from, to, 1, compact)).toEqual(appLogo(to, compact));
+      for (const [t, app] of [
+        [0.00001, from],
+        [0.99999, to],
+      ] as const) {
+        const core = handover(from, to, t, compact).at(-1)!;
+        const rest = appLogo(app, compact).at(-1)!;
+        expect(core.width).toBeCloseTo(rest.width, 1);
+        // The line can leave by either end, so its points can come in the other order.
+        const sorted = (d: string) => numbers(d).sort((a, b) => a - b);
+        const [near, there] = [sorted(core.d), sorted(rest.d)];
+        expect(near[0]).toBeCloseTo(there[0], 0);
+        expect(near.at(-1)).toBeCloseTo(there.at(-1)!, 0);
+      }
+      for (let i = 0; i <= 100; i++) {
+        for (const shape of handover(from, to, i / 100, compact)) {
+          expect(shape.d).not.toMatch(/NaN|undefined|Infinity/);
+        }
+      }
+    }
+  });
 
   it('closes the ramp of colors, so waves never show a seam', () => {
     for (const colors of Object.values(LIGHT_COLORS)) {

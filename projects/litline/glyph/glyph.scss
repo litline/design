@@ -1,0 +1,28 @@
+.ll-glyph {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  font-size: var(--ll-icon-size, 20px);
+  line-height: 1;
+  vertical-align: middle;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  // The weight of the icons next to it.
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke var(--ll-motion-fast);
+  }
+}
+.ll-glyph--lit .ll-glyph__lit {
+  stroke: var(--ll-app);
+}

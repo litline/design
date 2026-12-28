@@ -7,7 +7,7 @@ export const Palette = meta.story({
     props: {
       colors: [
         ['green', 'Bia'],
-        ['blue', 'Vitral'],
+        ['blue', 'Vitral, Surco'],
         ['orange', 'Block IO'],
         ['pink', 'Free'],
         ['yellow', 'Free'],

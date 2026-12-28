@@ -1,0 +1,327 @@
+@use '../styles/mixins' as ll;
+
+// Even, so that its center falls on the line and not half a pixel below.
+$thumb: 12px;
+
+.ll-play-symbol {
+  display: block;
+  width: 24px;
+  height: 24px;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  path {
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+    // Where `d` cannot be animated, the symbol changes at once.
+    transition: d var(--ll-motion-fast);
+  }
+}
+
+// ---------------------------------------------------------------- the time
+
+@mixin _thumb {
+  box-sizing: border-box;
+  width: $thumb;
+  height: $thumb;
+  border: 1.5px solid var(--ll-ink);
+  border-radius: 2.5px;
+  background: var(--ll-app);
+  transform: rotate(45deg);
+  transition:
+    scale var(--ll-motion-fast),
+    opacity var(--ll-motion-fast);
+}
+.ll-seek {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+
+  &--disabled {
+    @include ll.disabled;
+  }
+}
+.ll-seek__time {
+  flex: none;
+  min-width: 4ch;
+  @include ll.type(code-sm);
+  color: var(--ll-ink-soft);
+
+  &:last-child {
+    text-align: end;
+  }
+}
+.ll-seek__track {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  height: 30px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 2px;
+    background: var(--ll-seam);
+  }
+}
+.ll-seek__buffer,
+.ll-seek__fill {
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  transform-origin: left;
+  pointer-events: none;
+}
+.ll-seek__buffer {
+  background: var(--ll-rule);
+  transform: scaleX(var(--ll-seek-buffer));
+}
+.ll-seek__fill {
+  background: var(--ll-app);
+  // As far as the center of the thumb, which never leaves the line.
+  width: calc(
+    (100% - #{$thumb}) * var(--ll-seek-played) + #{$thumb * 0.5} *
+      min(1, var(--ll-seek-played) * 1000)
+  );
+}
+.ll-seek__input {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+
+  &::-webkit-slider-runnable-track {
+    height: $thumb;
+    background: transparent;
+  }
+  &::-moz-range-track {
+    background: transparent;
+  }
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    @include _thumb;
+  }
+  &::-moz-range-thumb {
+    @include _thumb;
+  }
+  &:hover:not(:disabled)::-webkit-slider-thumb {
+    scale: 1.15;
+  }
+  &:hover:not(:disabled)::-moz-range-thumb {
+    scale: 1.15;
+  }
+  &:focus-visible {
+    outline: none;
+
+    &::-webkit-slider-thumb {
+      @include ll.focused;
+    }
+    &::-moz-range-thumb {
+      @include ll.focused;
+    }
+  }
+  &:disabled {
+    cursor: not-allowed;
+
+    &::-webkit-slider-thumb {
+      opacity: 0;
+    }
+    &::-moz-range-thumb {
+      opacity: 0;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- it is playing
+
+.ll-playing {
+  display: inline-flex;
+  flex: none;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+
+  i {
+    width: 2px;
+    height: 100%;
+    background: var(--ll-app);
+    transform: scaleY(0.3);
+    transform-origin: bottom;
+    transition: transform var(--ll-motion-line);
+    animation: ll-playing 900ms ease-in-out infinite alternate;
+  }
+  // Out of step, so that they never look like one.
+  i:nth-child(1) {
+    animation-duration: 760ms;
+  }
+  i:nth-child(2) {
+    animation-duration: 540ms;
+    animation-delay: -300ms;
+  }
+  i:nth-child(3) {
+    animation-duration: 640ms;
+    animation-delay: -480ms;
+  }
+
+  &--paused i {
+    animation: none;
+  }
+}
+@keyframes ll-playing {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+// ---------------------------------------------------------------- the bar
+
+.ll-player {
+  // It goes from side to side of the window, and there the cut corner would be a hole.
+  @include ll.glass(0px);
+  container: ll-player / inline-size;
+  display: block;
+}
+.ll-player__bar {
+  position: relative;
+  display: grid;
+  // The time stays in the middle, however long the names are.
+  grid-template:
+    'cover names controls actions' auto
+    'cover names seek actions' auto / 56px minmax(0, 1fr) minmax(0, 520px) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  padding: 10px 22px 8px 14px;
+}
+.ll-player__cover {
+  grid-area: cover;
+}
+.ll-player__names {
+  grid-area: names;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.ll-player__title,
+.ll-player__line {
+  max-width: 100%;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:is(a, button):hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  // Inside, because the box cuts what goes out of it.
+  &:focus-visible {
+    @include ll.focused(-1.5px);
+  }
+}
+.ll-player__title {
+  @include ll.type(label-md);
+  font-size: 15px;
+}
+.ll-player__line {
+  @include ll.type(body-sm);
+  color: var(--ll-glass-soft);
+}
+.ll-player__controls {
+  grid-area: controls;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.ll-player__seek {
+  grid-area: seek;
+  min-width: 0;
+}
+.ll-player__actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+@container ll-player (max-width: 859px) {
+  .ll-player__bar {
+    grid-template: 'cover names actions controls' auto / 44px minmax(0, 1fr) auto auto;
+    column-gap: 12px;
+    padding: 9px 12px 8px 10px;
+  }
+  .ll-player__wide {
+    display: none !important;
+  }
+  .ll-player__controls,
+  .ll-player__actions {
+    gap: 2px;
+  }
+  // The line of the time is the edge of the bar. It only shows: it is too thin for a finger.
+  .ll-player__seek {
+    position: absolute;
+    inset: 0 0 auto;
+    pointer-events: none;
+
+    .ll-seek__time {
+      display: none;
+    }
+    .ll-seek__track {
+      height: 2px;
+    }
+    .ll-seek__fill {
+      width: calc(100% * var(--ll-seek-played));
+    }
+    .ll-seek__input {
+      visibility: hidden;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ll-play-symbol path {
+    transition: none;
+  }
+  .ll-playing i {
+    animation: none;
+    transition: none;
+
+    // Still, but it can be told from the paused one.
+    &:nth-child(1) {
+      transform: scaleY(0.6);
+    }
+    &:nth-child(2) {
+      transform: none;
+    }
+    &:nth-child(3) {
+      transform: scaleY(0.45);
+    }
+  }
+  .ll-playing--paused i:nth-child(n) {
+    transform: scaleY(0.3);
+  }
+}

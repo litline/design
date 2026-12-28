@@ -52,11 +52,12 @@ $roles: (
 /// Colors that people pick for their own content, such as tags. They mean nothing to the interface.
 $hues: ('green', 'blue', 'orange', 'pink', 'yellow', 'red', 'gray');
 
-/// Each app owns one color.
+/// Each app has one color. An app built on another takes the one of that app.
 $apps: (
   'bia': 'green',
   'vitral': 'blue',
   'block-io': 'orange',
+  'surco': 'blue',
 );
 
 // (family, size, line, weight, width, tracking)

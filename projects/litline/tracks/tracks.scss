@@ -1,0 +1,144 @@
+@use '../styles/mixins' as ll;
+
+.ll-track-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ll-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 6px 12px 6px 6px;
+  color: var(--ll-ink);
+  list-style: none;
+  transition: background-color var(--ll-motion-fast);
+
+  &:hover:not(.ll-track--disabled) {
+    background: var(--ll-hover);
+  }
+
+  > .ll-cover {
+    width: 40px;
+  }
+
+  // Everything but its own controls is the button.
+  > .ll-track__names :is(a, button),
+  .ll-track__start,
+  .ll-track__action {
+    position: relative;
+    z-index: 1;
+  }
+}
+.ll-track__play {
+  @include ll.button-reset;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--ll-ink-soft);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      @include ll.focused(-1.5px);
+    }
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+.ll-track__rest {
+  @include ll.type(code-sm);
+}
+.ll-track__symbol {
+  color: var(--ll-ink);
+  opacity: 0;
+}
+.ll-track__play:focus-visible,
+.ll-track:hover:not(.ll-track--disabled) .ll-track__play {
+  .ll-track__rest {
+    opacity: 0;
+  }
+  .ll-track__symbol {
+    opacity: 1;
+  }
+}
+.ll-track__names {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.ll-track__name,
+.ll-track__line {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ll-track__name {
+  @include ll.type(body-md);
+
+  .ll-track--current & {
+    font-weight: 500;
+    color: var(--ll-app-text);
+  }
+}
+.ll-track__line {
+  @include ll.caption;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+  }
+}
+.ll-track__end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+.ll-track__kept {
+  color: var(--ll-ink-soft);
+}
+.ll-track__time {
+  min-width: 4.5ch;
+  @include ll.type(code-sm);
+  color: var(--ll-ink-soft);
+  text-align: end;
+}
+// Fingers do not hover, so there they are always on screen.
+@media (hover: hover) {
+  .ll-track:not(:hover, :focus-within, .cdk-drag-preview)
+    .ll-track__action:not([aria-expanded='true'], [aria-pressed='true']) {
+    opacity: 0;
+  }
+}
+.ll-track--disabled {
+  .ll-track__play,
+  .ll-track__names,
+  .ll-track__time {
+    @include ll.disabled;
+  }
+}

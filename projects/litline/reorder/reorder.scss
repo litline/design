@@ -1,0 +1,53 @@
+@use '../styles/mixins' as ll;
+
+.ll-reorder-handle {
+  @include ll.button-reset;
+  @include ll.focus-ring(-1.5px);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 36px;
+  color: var(--ll-ink-soft);
+  cursor: grab;
+  touch-action: none;
+
+  &:hover {
+    color: var(--ll-ink);
+  }
+  &:active {
+    cursor: grabbing;
+  }
+}
+// The row in the hand: a line sets it apart, not a shadow.
+.ll-reorder-item.cdk-drag-preview {
+  background: var(--ll-raised);
+  outline: 1px solid var(--ll-rule);
+  border-radius: var(--ll-radius);
+  // The popover of the browser would center its text and give it its own ink.
+  color: var(--ll-ink);
+}
+// Where it will land: only the lit line is left.
+.ll-reorder-item.cdk-drag-placeholder {
+  position: relative;
+
+  > * {
+    visibility: hidden;
+  }
+  &::before {
+    content: '';
+    position: absolute;
+    inset: calc(50% - 1px) 0 auto;
+    height: 2px;
+    background: var(--ll-app);
+  }
+}
+.ll-reorder-item.cdk-drag-animating,
+.ll-reorder.cdk-drop-list-dragging .ll-reorder-item:not(.cdk-drag-placeholder) {
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ll-reorder-item {
+    transition: none !important;
+  }
+}

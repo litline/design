@@ -26,6 +26,8 @@ export interface LlAppLogo {
   readonly face?: readonly [LlPoint, LlPoint, LlPoint, LlPoint];
   /** Ways out of the Litline logo, up to the first stroke. The smoothest one wins. */
   readonly exits: readonly (readonly LlStep[])[];
+  /** The app it is built on. The line can go straight from the logo of that one to this one. */
+  readonly on?: LlAppLogo;
   /** Steps between the last stroke and the core. */
   readonly via?: readonly LlStep[];
 }
@@ -292,6 +294,28 @@ const chevron = (down: number): LlStroke => {
   const [a, b, c] = [iso('left', 0.9, down), iso('center', 0.9, down), iso('right', 0.9, down)];
   return { points: [along(a, direction(a, b), 4.6), b, along(c, direction(c, b), 4.6)], corner: 5 };
 };
+/**
+ * Stretch of a circle, in degrees: 0 is the right and they grow clockwise. A corner of 60° is almost a
+ * perfect arc, so a circle is just another stroke with corners.
+ */
+const arc = (center: LlPoint, radius: number, from: number, to: number): LlStroke => {
+  const at = (degrees: number, distance: number): LlPoint => {
+    const angle = (degrees * Math.PI) / 180;
+    return [center[0] + distance * Math.cos(angle), center[1] + distance * Math.sin(angle)];
+  };
+  const count = Math.round(Math.abs(to - from) / 60);
+  const step = (to - from) / count;
+  const half = ((step / 2) * Math.PI) / 180;
+  const bends = Array.from({ length: count }, (_, i) =>
+    at(from + step * (i + 0.5), radius / Math.cos(half)),
+  );
+  // Loose ends keep a short straight stretch, so it goes outside of the arc.
+  const tip = (degrees: number, bend: LlPoint) => lerp(bend, at(degrees, radius), 1 / 0.92);
+  return {
+    points: [tip(from, bends[0]), ...bends, tip(to, last(bends))],
+    corner: radius * Math.abs(Math.tan(half)),
+  };
+};
 const reversed = (stroke: LlStroke): LlStroke => ({
   ...stroke,
   points: [...stroke.points].reverse(),
@@ -312,10 +336,39 @@ const NORTH_WEST: LlStep = [
   [20, -9],
   [-1, 0],
 ];
+const NORTH: LlStep = [
+  [23, -8],
+  [1, 0],
+];
+const WEST_UP: LlStep = [
+  [-9, 25],
+  [0, -1],
+];
 const WEST_DOWN: LlStep = [
   [-7, 20],
   [0, 1],
 ];
+
+const VITRAL: LlAppLogo = {
+  name: 'Vitral',
+  color: 'var(--ll-vitral)',
+  ink: [{ points: slope(-14.6, 5.5, 26.6, THIN) }, { points: slope(14.6, 42.5, 21.4, THIN) }],
+  core: slope(0, 4.6, 43.4, SOLID),
+  exits: [
+    [WEST],
+    [
+      [
+        [26, 58],
+        [-1, 0],
+      ],
+      WEST,
+    ],
+    [NORTH_WEST, WEST],
+  ],
+};
+
+/** Center of the record of Surco. */
+const HUB: LlPoint = [21.7, 26.3];
 
 /** Logos of the apps that exist today. A new app can bring its own `LlAppLogo`. */
 export const LL_APPS = {
@@ -344,23 +397,7 @@ export const LL_APPS = {
       ],
     ],
   },
-  vitral: {
-    name: 'Vitral',
-    color: 'var(--ll-vitral)',
-    ink: [{ points: slope(-14.6, 5.5, 26.6, THIN) }, { points: slope(14.6, 42.5, 21.4, THIN) }],
-    core: slope(0, 4.6, 43.4, SOLID),
-    exits: [
-      [WEST],
-      [
-        [
-          [26, 58],
-          [-1, 0],
-        ],
-        WEST,
-      ],
-      [NORTH_WEST, WEST],
-    ],
-  },
+  vitral: VITRAL,
   'block-io': {
     name: 'Block IO',
     color: 'var(--ll-block-io)',
@@ -372,6 +409,25 @@ export const LL_APPS = {
       [
         [2.6, 16.6],
         [0.3, -0.95],
+      ],
+    ],
+  },
+  // Two grooves and the needle, which comes down into the inner one.
+  surco: {
+    name: 'Surco',
+    color: 'var(--ll-surco)',
+    on: VITRAL,
+    ink: [arc(HUB, 18.2, 2, 268), arc(HUB, 9.2, 44, 268)],
+    core: [
+      [43.2, 5.6],
+      [31, 26.8],
+    ],
+    // Around the record, the way it turns.
+    exits: [[], [NORTH], [WEST_UP, NORTH]],
+    via: [
+      [
+        [50.5, 7],
+        [0, -1],
       ],
     ],
   },
@@ -425,37 +481,46 @@ export function appLogo(app: LlAppLogo, compact = false): Shape[] {
   ];
 }
 
-// ---------------------------------------------------------------- from Litline to an app
+// ---------------------------------------------------------------- from one logo to another
 
 interface Route {
   readonly points: readonly LlPoint[];
   readonly lengths: readonly number[];
+  /** Where the head is at first: the end of the core it leaves, or the light. */
+  readonly start: number;
   /** Where the tail stops: the start of the core. */
   readonly rest: number;
   /** Stretches of the route that leave ink behind. */
   readonly ink: readonly (readonly [number, number])[];
 }
 
-const routes = new WeakMap<LlAppLogo, Map<boolean, Route>>();
+const routes = new WeakMap<LlAppLogo, Map<Mark | LlAppLogo, Route>>();
 
-function routeOf(app: LlAppLogo, compact: boolean): Route {
+function routeOf(app: LlAppLogo, origin: Mark | LlAppLogo): Route {
   let known = routes.get(app);
   if (!known) routes.set(app, (known = new Map()));
-  let route = known.get(compact);
-  if (!route) known.set(compact, (route = findRoute(app, markOf(compact))));
+  let route = known.get(origin);
+  if (!route) known.set(origin, (route = findRoute(app, origin)));
   return route;
 }
 
-function findRoute(app: LlAppLogo, mark: Mark): Route {
+/** Lines the route can start with: any direction out of the light, or both ends of a core. */
+function startsOf(origin: Mark | LlAppLogo): LlPoint[][] {
+  if ('core' in origin) return [[...origin.core], [...origin.core].reverse()];
+  return Array.from({ length: 12 }, (_, i) => {
+    const angle = (i * Math.PI) / 6;
+    return [along(origin.light, [Math.cos(angle), Math.sin(angle)], -0.02), origin.light];
+  });
+}
+
+function findRoute(app: LlAppLogo, origin: Mark | LlAppLogo): Route {
   const [first, second] = app.ink.map(flatten);
-  let best: { points: LlPoint[]; cost: number } | undefined;
-  for (let angle = 0; angle < 360; angle += 30) {
-    const u: LlPoint = [Math.cos((angle * Math.PI) / 180), Math.sin((angle * Math.PI) / 180)];
-    const start = [along(mark.light, u, -0.02), mark.light];
+  let best: { start: LlPoint[]; points: LlPoint[]; cost: number } | undefined;
+  for (const start of startsOf(origin)) {
     for (const exit of app.exits) {
       const points = [start[0], ...linkThrough(exit, start, first)];
       const total = cost(points);
-      if (!best || total < best.cost) best = { points, cost: total };
+      if (!best || total < best.cost) best = { start, points, cost: total };
     }
   }
   const parts = [
@@ -476,6 +541,7 @@ function findRoute(app: LlAppLogo, mark: Mark): Route {
   return {
     points,
     lengths,
+    start: 'core' in origin ? distance(best!.start[0], best!.start[1]) : 0,
     rest: last(lengths) - distance(app.core[0], app.core[1]),
     ink: [1, 3].map((i) => [lengths[starts[i]], lengths[starts[i + 1]]] as const),
   };
@@ -489,6 +555,37 @@ const smooth = (x: number) => {
 };
 const flow = (x: number) => (sine(x) + smooth(x)) / 2;
 
+/** Strokes that fold back into their tips. */
+const folding = (strokes: readonly LlStroke[], width: number, gone: number): Shape[] =>
+  strokes.flatMap((stroke) => {
+    const line = flatten(stroke);
+    const lengths = measure(line);
+    const left = last(lengths) * (1 - gone);
+    return left < 1
+      ? []
+      : [shape('ink', polyline(slice(line, lengths, 0, left)), width * Math.min(1, left / width))];
+  });
+
+/** The line on its way and the ink it has left behind. Without `line`, it has arrived. */
+function travel(app: LlAppLogo, route: Route, t: number, weight: number) {
+  const { points, lengths, start, rest, ink } = route;
+  const run = clamp(t / (app.face ? LANDING : 0.96));
+  const head = start + (last(lengths) - start) * flow(run / 0.9);
+  const tail = rest * flow((run - 0.13) / 0.87);
+  const shapes = ink
+    .filter(([from]) => tail > from)
+    .map(([from, to]) =>
+      shape('ink', polyline(slice(points, lengths, from, Math.min(tail, to))), THIN * weight),
+    );
+  if (run >= 1) {
+    shapes.push(coreOf(app, smooth((t - LANDING) / (1 - LANDING)), weight));
+    return { shapes, run, line: null };
+  }
+  return { shapes, run, line: slice(points, lengths, tail, Math.max(head, tail + 0.01)) };
+}
+
+const lineWidth = (app: LlAppLogo) => (app.face ? FACE_WIDTH : SOLID);
+
 /**
  * A moment of the change from Litline (0) to an app (1). The color of the app grows inside the
  * light, escapes as a line and draws the logo, leaving ink behind. Backwards it is the way home.
@@ -499,46 +596,44 @@ export function transition(app: LlAppLogo, t: number, compact = false): Shape[] 
 
   const mark = markOf(compact);
   const weight = weightOf(compact);
-  const { points, lengths, rest, ink } = routeOf(app, compact);
-  const shapes: Shape[] = [];
+  const { shapes: drawn, run, line } = travel(app, routeOf(app, mark), t, weight);
+  const shapes = [...folding(mark.ink, mark.width, smooth((t - 0.05) / 0.32)), ...drawn];
+  if (!line) return shapes;
 
-  // The two L fold back into their tips.
-  const gone = smooth((t - 0.05) / 0.32);
-  for (const stroke of mark.ink) {
-    const line = flatten(stroke);
-    const lineLengths = measure(line);
-    const left = last(lineLengths) * (1 - gone);
-    if (left < 1) continue;
-    shapes.push(
-      shape(
-        'ink',
-        polyline(slice(line, lineLengths, 0, left)),
-        mark.width * Math.min(1, left / mark.width),
-      ),
-    );
-  }
-
-  const run = clamp(t / (app.face ? LANDING : 0.96));
-  const head = last(lengths) * flow(run / 0.9);
-  const tail = rest * flow((run - 0.13) / 0.87);
-  for (const [from, to] of ink) {
-    if (tail > from) {
-      shapes.push(
-        shape('ink', polyline(slice(points, lengths, from, Math.min(tail, to))), THIN * weight),
-      );
-    }
-  }
-
-  if (run >= 1) return [...shapes, coreOf(app, smooth((t - LANDING) / (1 - LANDING)), weight)];
-
-  const line = slice(points, lengths, tail, Math.max(head, tail + 0.01));
-  const end = (app.face ? FACE_WIDTH : SOLID) * weight;
+  const end = lineWidth(app) * weight;
   shapes.push(shape('core', polyline(line), mark.width + (end - mark.width) * smooth(run)));
   const pulse = 1 + 0.2 * Math.sin(Math.PI * clamp(t / 0.16));
   const radius = mark.radius * pulse * (1 - smooth((t - 0.14) / 0.5));
   const filled = sine((t - 0.01) / 0.13);
   if (filled < 1) shapes.push(lightAt('light', last(line), radius));
   if (radius * filled > 0.05) shapes.push(lightAt('core', last(line), radius * filled));
+  return shapes;
+}
+
+/** Part of a handover that a face needs to close into a line. */
+const CLOSING = 0.15;
+
+/**
+ * A moment of the change from an app (0) to another one built on it (1). The lit line of the first
+ * lets go and draws the second, so the light never goes back to Litline.
+ */
+export function handover(from: LlAppLogo, app: LlAppLogo, t: number, compact = false): Shape[] {
+  if (t <= 0) return appLogo(from, compact);
+  if (t >= 1) return appLogo(app, compact);
+
+  const weight = weightOf(compact);
+  const width = THIN * weight;
+  const closing = from.face ? CLOSING : 0;
+  if (t < closing) {
+    return [...folding(from.ink, width, 0), coreOf(from, 1 - smooth(t / closing), weight)];
+  }
+  const moved = (t - closing) / (1 - closing);
+  const { shapes: drawn, run, line } = travel(app, routeOf(app, from), moved, weight);
+  const shapes = [...folding(from.ink, width, smooth((moved - 0.05) / 0.32)), ...drawn];
+  if (!line) return shapes;
+
+  const [start, end] = [lineWidth(from) * weight, lineWidth(app) * weight];
+  shapes.push(shape('core', polyline(line), start + (end - start) * smooth(run)));
   return shapes;
 }
 

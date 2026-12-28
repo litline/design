@@ -25,7 +25,7 @@
 </p>
 
 **Litline** is the Angular component library of the [Litline](https://litline.dev/en/) apps: [Bia](https://litline.dev/en/bia/),
-[Vitral](https://litline.dev/en/vitral/), [Block IO](https://litline.dev/en/block-io/) and the ones to come.
+[Vitral](https://litline.dev/en/vitral/), [Block IO](https://litline.dev/en/block-io/), [Surco](https://litline.dev/en/surco/) and the ones to come.
 Fine lines on a case with no color, light by day and black by night. Color is a signal, so a lit line
 always says something.
 
@@ -56,10 +56,10 @@ Each one means something, so a new piece only has to choose.
 
 ## One app, one lit color
 
-| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/litline-dark.svg"><img alt="Litline" src="assets/litline-light.svg" width="72" height="72"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/bia-dark.svg"><img alt="Bia" src="assets/bia-light.svg" width="72" height="72"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/vitral-dark.svg"><img alt="Vitral" src="assets/vitral-light.svg" width="72" height="72"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/block-io-dark.svg"><img alt="Block IO" src="assets/block-io-light.svg" width="72" height="72"></picture> |
-| :---: | :---: | :---: | :---: |
-| **[Litline](https://litline.dev/en/)** | **[Bia](https://litline.dev/en/bia/)** | **[Vitral](https://litline.dev/en/vitral/)** | **[Block IO](https://litline.dev/en/block-io/)** |
-| all six | green | blue | orange |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/litline-dark.svg"><img alt="Litline" src="assets/litline-light.svg" width="72" height="72"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/bia-dark.svg"><img alt="Bia" src="assets/bia-light.svg" width="72" height="72"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/vitral-dark.svg"><img alt="Vitral" src="assets/vitral-light.svg" width="72" height="72"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/block-io-dark.svg"><img alt="Block IO" src="assets/block-io-light.svg" width="72" height="72"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/surco-dark.svg"><img alt="Surco" src="assets/surco-light.svg" width="72" height="72"></picture> |
+| :---: | :---: | :---: | :---: | :---: |
+| **[Litline](https://litline.dev/en/)** | **[Bia](https://litline.dev/en/bia/)** | **[Vitral](https://litline.dev/en/vitral/)** | **[Block IO](https://litline.dev/en/block-io/)** | **[Surco](https://litline.dev/en/surco/)** |
+| all six | green | blue | orange | blue, on top of Vitral |
 
 Say which app it is, and its lines, sparks and selections take its color:
 
@@ -83,6 +83,13 @@ escapes as a line and draws the new logo:
 
 ```html
 <ll-logo app="vitral" size="140" [loading]="!ready()" />
+```
+
+An app can be built on another one. Then it keeps the color of that one, and `through` tells it with the
+light: it draws the first one, lets go of it and draws the second.
+
+```html
+<ll-logo app="surco" through size="140" [loading]="!ready()" />
 ```
 
 ## Folders you can read
@@ -122,6 +129,21 @@ a gap or a retry is visible.
 </ll-viewer>
 ```
 
+## Music you can see
+
+What is playing is a lit line, everywhere. A record is one groove from the edge to the label: the needle
+runs along it, and the time is what turns it.
+
+```html
+<ll-groove [value]="time()" [max]="song().duration" [playing]="playing()">
+  <ll-cover [src]="song().cover" [name]="song().album" shape="round" />
+</ll-groove>
+<ll-seek [value]="time()" [max]="song().duration" (seek)="audio.currentTime = $event" />
+```
+
+An album with no cover gets its own grooves, always the same ones for the same name. There is a whole app
+in [Pages/Surco](https://litline.github.io/design/?path=/story/pages-surco--home).
+
 ## Components
 
 <p align="center">
@@ -137,9 +159,10 @@ a gap or a retry is visible.
 | --- | --- |
 | <img alt="" src="assets/readme/spark-gray.svg" width="20" height="20" align="top"> **Brand** | [Logo](https://litline.github.io/design/?path=/docs/brand-logo--docs) |
 | <img alt="" src="assets/readme/spark-blue.svg" width="20" height="20" align="top"> **Files** | [Folder](https://litline.github.io/design/?path=/docs/components-folder--docs) · [Tag](https://litline.github.io/design/?path=/docs/components-tag--docs) · [Parts](https://litline.github.io/design/?path=/docs/components-parts--docs) · [Viewer](https://litline.github.io/design/?path=/docs/components-viewer--docs) · [Dropzone](https://litline.github.io/design/?path=/docs/components-dropzone--docs) |
+| <img alt="" src="assets/readme/spark-blue.svg" width="20" height="20" align="top"> **Music** | [Cover](https://litline.github.io/design/?path=/docs/components-cover--docs) · [Groove](https://litline.github.io/design/?path=/docs/components-groove--docs) · [Player](https://litline.github.io/design/?path=/docs/components-player--docs) · [Tracks](https://litline.github.io/design/?path=/docs/components-tracks--docs) · [Glyph](https://litline.github.io/design/?path=/docs/components-glyph--docs) |
 | <img alt="" src="assets/readme/spark-orange.svg" width="20" height="20" align="top"> **Actions** | [Button](https://litline.github.io/design/?path=/docs/components-button--docs) · [Badge & spark](https://litline.github.io/design/?path=/docs/components-badge-spark--docs) · [Menu](https://litline.github.io/design/?path=/docs/components-menu--docs) · [Icon & divider](https://litline.github.io/design/?path=/docs/components-icon-divider--docs) |
 | <img alt="" src="assets/readme/spark-pink.svg" width="20" height="20" align="top"> **Forms** | [Form field & input](https://litline.github.io/design/?path=/docs/components-form-field--docs) · [Select](https://litline.github.io/design/?path=/docs/components-select--docs) · [Autocomplete](https://litline.github.io/design/?path=/docs/components-autocomplete--docs) · [Chips](https://litline.github.io/design/?path=/docs/components-chips--docs) · [Checkbox, radio & toggles](https://litline.github.io/design/?path=/docs/components-selection-controls--docs) · [Slider](https://litline.github.io/design/?path=/docs/components-slider--docs) · [Datepicker](https://litline.github.io/design/?path=/docs/components-datepicker--docs) · [OTP input](https://litline.github.io/design/?path=/docs/components-otp-input--docs) |
-| <img alt="" src="assets/readme/spark-green.svg" width="20" height="20" align="top"> **Layout and navigation** | [Card](https://litline.github.io/design/?path=/docs/components-card--docs) · [Toolbar](https://litline.github.io/design/?path=/docs/components-toolbar--docs) · [Tabs](https://litline.github.io/design/?path=/docs/components-tabs--docs) · [Sidenav](https://litline.github.io/design/?path=/docs/components-sidenav--docs) · [Stepper](https://litline.github.io/design/?path=/docs/components-stepper--docs) · [List](https://litline.github.io/design/?path=/docs/components-list--docs) · [Expansion panel](https://litline.github.io/design/?path=/docs/components-expansion-panel--docs) · [Tree](https://litline.github.io/design/?path=/docs/components-tree--docs) |
+| <img alt="" src="assets/readme/spark-green.svg" width="20" height="20" align="top"> **Layout and navigation** | [Card](https://litline.github.io/design/?path=/docs/components-card--docs) · [Toolbar](https://litline.github.io/design/?path=/docs/components-toolbar--docs) · [Tabs](https://litline.github.io/design/?path=/docs/components-tabs--docs) · [Sidenav](https://litline.github.io/design/?path=/docs/components-sidenav--docs) · [Stepper](https://litline.github.io/design/?path=/docs/components-stepper--docs) · [List](https://litline.github.io/design/?path=/docs/components-list--docs) · [Expansion panel](https://litline.github.io/design/?path=/docs/components-expansion-panel--docs) · [Tree](https://litline.github.io/design/?path=/docs/components-tree--docs) · [Shelf](https://litline.github.io/design/?path=/docs/components-shelf--docs) · [Bottom nav](https://litline.github.io/design/?path=/docs/components-bottom-nav--docs) |
 | <img alt="" src="assets/readme/spark-yellow.svg" width="20" height="20" align="top"> **Data** | [Table & sort](https://litline.github.io/design/?path=/docs/components-table--docs) · [Paginator](https://litline.github.io/design/?path=/docs/components-paginator--docs) |
 | <img alt="" src="assets/readme/spark-red.svg" width="20" height="20" align="top"> **Feedback and overlays** | [Dialog & bottom sheet](https://litline.github.io/design/?path=/docs/components-dialog--docs) · [Snack bar](https://litline.github.io/design/?path=/docs/components-snack-bar--docs) · [Alert](https://litline.github.io/design/?path=/docs/components-alert--docs) · [Progress & meter](https://litline.github.io/design/?path=/docs/components-progress-meter--docs) · [Tooltip](https://litline.github.io/design/?path=/docs/components-tooltip--docs) |
 
