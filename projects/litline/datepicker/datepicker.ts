@@ -3,7 +3,6 @@ import { DOWN_ARROW, ESCAPE } from '@angular/cdk/keycodes';
 import {
   createFlexibleConnectedPositionStrategy,
   createOverlayRef,
-  createRepositionScrollStrategy,
   OverlayRef,
 } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
@@ -37,7 +36,7 @@ import {
   Validator,
 } from '@angular/forms';
 import { _LlButtonStyles, LlButtonAppearance, llButtonClasses } from '@litline/design/button';
-import { LL_DATE_FORMATS, LlDateAdapter, LlIntl } from '@litline/design/core';
+import { LL_DATE_FORMATS, LlDateAdapter, LlFollowScroll, LlIntl } from '@litline/design/core';
 import { LL_FORM_FIELD } from '@litline/design/form-field';
 import { LlIcon } from '@litline/design/icon';
 import { Subscription } from 'rxjs';
@@ -119,7 +118,7 @@ export class LlDatepicker<D = Date> {
           { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: 4 },
         ])
         .withPush(false),
-      scrollStrategy: createRepositionScrollStrategy(this.injector),
+      scrollStrategy: new LlFollowScroll(() => input.connectionElement().nativeElement),
       panelClass: 'll-datepicker-overlay',
     }));
     overlay.attach(new TemplatePortal(this.panel(), this.viewContainerRef));
@@ -130,6 +129,8 @@ export class LlDatepicker<D = Date> {
       if (!input.connectionElement().nativeElement.contains(event.target as Node))
         this.close(false);
     });
+    // Its field has gone out of sight: to go back to it would move the page
+    this.outsideSub.add(overlay.detachments().subscribe(() => this.close(false)));
   }
 
   close(restoreFocus = true): void {

@@ -1,5 +1,6 @@
 export * from './color';
 export * from './theme';
+export * from './follow-scroll';
 export * from './intl';
 export * from './error-state';
 export * from './option/option';

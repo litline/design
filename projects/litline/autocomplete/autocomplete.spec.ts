@@ -62,4 +62,14 @@ describe('LlAutocomplete', () => {
     input.click();
     expect(await expanded()).toBe(true);
   });
+
+  it('closes when its field scrolls out of sight', async () => {
+    const { input, expanded } = await render();
+    input.focus();
+    expect(await expanded()).toBe(true);
+    const parent = input.parentElement!;
+    vi.spyOn(input, 'getBoundingClientRect').mockReturnValue({ top: -90, bottom: -50 } as DOMRect);
+    parent.dispatchEvent(new Event('scroll'));
+    expect(await expanded()).toBe(false);
+  });
 });

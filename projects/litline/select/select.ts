@@ -36,6 +36,7 @@ import {
   injectControlStateTracker,
   LL_OPTION_PARENT,
   LlErrorStateMatcher,
+  LlFollowScroll,
   LlOption,
   LlOptionParent,
   LlOptionSelectionChange,
@@ -91,6 +92,7 @@ export const LL_SELECT_POSITIONS: ConnectedPosition[] = [
       [cdkConnectedOverlayOrigin]="origin()"
       [cdkConnectedOverlayOpen]="panelOpen()"
       [cdkConnectedOverlayPositions]="positions"
+      [cdkConnectedOverlayScrollStrategy]="scrollStrategy"
       [cdkConnectedOverlayMatchWidth]="true"
       [cdkConnectedOverlayPanelClass]="['ll-select-overlay', panelClass()]"
       (overlayOutsideClick)="onOutsideClick($event)"
@@ -197,6 +199,7 @@ export class LlSelect<T = unknown>
   protected readonly panelId = this.ids.getId('ll-select-panel-');
   protected readonly positions = LL_SELECT_POSITIONS;
   protected readonly origin = computed(() => this.formField?.connectionElement() ?? this.element);
+  protected readonly scrollStrategy = new LlFollowScroll(() => this.origin().nativeElement);
   protected readonly describedBy = computed(() => this.describedByIds().join(' '));
   protected readonly labelledBy = computed(() =>
     this.ariaLabel()

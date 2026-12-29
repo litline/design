@@ -3,7 +3,6 @@ import { DOWN_ARROW, ENTER, ESCAPE, TAB, UP_ARROW } from '@angular/cdk/keycodes'
 import {
   createFlexibleConnectedPositionStrategy,
   createOverlayRef,
-  createRepositionScrollStrategy,
   OverlayRef,
 } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
@@ -31,6 +30,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
+  LlFollowScroll,
   LL_OPTION_PARENT,
   LlOption,
   LlOptionParent,
@@ -218,6 +218,8 @@ export class LlAutocompleteTrigger<T = unknown> implements ControlValueAccessor 
         this.close();
       }
     });
+    // Its field has gone out of sight
+    this.outsideSub.add(overlay.detachments().subscribe(() => this.close()));
   }
 
   close(): void {
@@ -308,7 +310,7 @@ export class LlAutocompleteTrigger<T = unknown> implements ControlValueAccessor 
         .withPositions(LL_SELECT_POSITIONS)
         .withFlexibleDimensions(false)
         .withPush(false),
-      scrollStrategy: createRepositionScrollStrategy(this.injector),
+      scrollStrategy: new LlFollowScroll(() => this.origin().nativeElement),
       panelClass: 'll-autocomplete-overlay',
     });
     return this.overlayRef;
