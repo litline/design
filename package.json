@@ -8,6 +8,8 @@
     "build": "ng build litline && npm run build:theme",
     "watch": "ng build litline --watch --configuration development",
     "test": "ng test litline",
+    "posttest": "npm run test:icons",
+    "test:icons": "node --test \"projects/litline/bin/*.test.mjs\"",
     "storybook": "ng run litline:storybook",
     "build-storybook": "ng run litline:build-storybook",
     "fonts": "node scripts/fetch-fonts.mjs",

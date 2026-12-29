@@ -7,6 +7,7 @@
   "assets": [
     { "input": "styles", "glob": "**/*", "output": "." },
     { "input": "fonts", "glob": "**/*", "output": "fonts" },
+    { "input": "bin", "glob": "*.mjs", "ignore": ["*.test.mjs"], "output": "bin" },
     "README.md",
     "LICENSE"
   ]

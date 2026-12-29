@@ -30,6 +30,9 @@
   "dependencies": {
     "tslib": "^2.3.0"
   },
+  "bin": {
+    "litline-icons": "./bin/litline-icons.mjs"
+  },
   "exports": {
     ".": {
       "sass": "./_index.scss"
@@ -41,6 +44,10 @@
     "./fonts.css": {
       "style": "./fonts/fonts.css",
       "default": "./fonts/fonts.css"
+    },
+    "./text.css": {
+      "style": "./fonts/text.css",
+      "default": "./fonts/text.css"
     },
     "./fonts/*": "./fonts/*"
   },

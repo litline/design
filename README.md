@@ -190,6 +190,9 @@ Add the theme and the fonts in `angular.json`:
 ]
 ```
 
+The icon font is whole, and weighs 1.5 MB. `npx litline-icons` leaves only the icons you use, around 40 kB: how, in the
+[package README](projects/litline/README.md#only-the-icons-you-use).
+
 Import what you use:
 
 ```ts

@@ -30,6 +30,31 @@ Add the theme and the fonts (Saira, JetBrains Mono and Material Symbols) to `ang
 ]
 ```
 
+### Only the icons you use
+
+The icon font has more than 4,000 icons and weighs 1.5 MB. To ship only yours, around 40 kB:
+
+```bash
+npx litline-icons
+```
+
+It looks for them in `src`, adds the ones of the components, and writes `icons.css` and `icons.woff2` in `src/icons`.
+Commit both, and change `fonts.css` for the letters and your icons:
+
+```json
+"styles": [
+  "node_modules/@litline/design/theme.css",
+  "node_modules/@litline/design/fonts/text.css",
+  "src/icons/icons.css",
+  "src/styles.scss"
+]
+```
+
+Any text between quotes that is the name of an icon counts, so it does not matter where the name comes from. Only a
+name put together from pieces is not found: write it whole. Run it again when you use a new icon, or when you update
+this package. `npx litline-icons --check` fails if one is missing: put it in your tests. Google Fonts cuts the font, so
+the first command needs network; the check does not.
+
 Using Sass? Include the theme yourself and reuse the mixins:
 
 ```scss
